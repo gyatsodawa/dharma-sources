@@ -12,7 +12,7 @@ export interface HttpClientOptions {
 }
 
 /**
- * JSON-over-HTTP client shared by adapters: identifies itself, times out, and
+ * HTTP client shared by adapters: identifies itself, times out, and
  * spaces requests so one caller cannot hammer an archive through this server.
  */
 export class HttpClient {
@@ -33,11 +33,32 @@ export class HttpClient {
 
   /** Returns parsed JSON, or `undefined` for a 404. Any other failure is an UpstreamError. */
   async getJson(url: string): Promise<unknown> {
+    const response = await this.#request(url, "application/json");
+    if (!response) return undefined;
+    try {
+      return await response.json();
+    } catch {
+      throw new UpstreamError(this.#source, "response was not JSON");
+    }
+  }
+
+  /** Returns the body as text (for archives that publish HTML only), or `undefined` for a 404. */
+  async getText(url: string): Promise<string | undefined> {
+    const response = await this.#request(url, "text/html");
+    if (!response) return undefined;
+    try {
+      return await response.text();
+    } catch {
+      throw new UpstreamError(this.#source, "response could not be read");
+    }
+  }
+
+  async #request(url: string, accept: string): Promise<Response | undefined> {
     await this.#waitForSlot();
     let response: Response;
     try {
       response = await this.#fetch(url, {
-        headers: { accept: "application/json", "user-agent": this.#userAgent },
+        headers: { accept, "user-agent": this.#userAgent },
         signal: AbortSignal.timeout(this.#timeoutMs),
       });
     } catch (cause) {
@@ -45,11 +66,7 @@ export class HttpClient {
     }
     if (response.status === 404) return undefined;
     if (!response.ok) throw new UpstreamError(this.#source, `HTTP ${response.status}`);
-    try {
-      return await response.json();
-    } catch {
-      throw new UpstreamError(this.#source, "response was not JSON");
-    }
+    return response;
   }
 
   async #waitForSlot(): Promise<void> {

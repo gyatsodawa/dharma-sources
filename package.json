@@ -33,6 +33,7 @@
     "eval": "pnpm build && promptfoo eval -c evals/promptfooconfig.yaml",
     "eval:model": "pnpm build && promptfoo eval -c evals/model.promptfooconfig.js",
     "inspect": "pnpm build && mcp-inspector --cli node dist/cli.mjs stdio",
+    "catalog:lotsawa": "node scripts/build-lotsawa-catalog.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test"
   },
   "dependencies": {

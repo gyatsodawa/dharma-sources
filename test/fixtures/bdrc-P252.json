@@ -1,0 +1,824 @@
+{ 
+  "http://purl.bdrc.io/resource/NT8313F2062902F17D" : { 
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/Note"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/contentLocationStatement" : [ { 
+      "type" : "literal" ,
+      "value" : "p. 77"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NM3EF82ECCD36D946A" : { 
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/PersonTitle"
+    }
+     ] ,
+    "http://www.w3.org/2000/01/rdf-schema#label" : [ { 
+      "type" : "literal" ,
+      "value" : "'jam mgon mi pham rgya mtsho/" ,
+      "lang" : "bo-x-ewts"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NMDD63137419D5CB36" : { 
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/PersonTitle"
+    }
+     ] ,
+    "http://www.w3.org/2000/01/rdf-schema#label" : [ { 
+      "type" : "literal" ,
+      "value" : "'jam mgon mi pham phyogs las rnam rgyal rgya mtsho/" ,
+      "lang" : "bo-x-ewts"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NMF803AFE699703B7F" : { 
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/PersonPrimaryName"
+    }
+     ] ,
+    "http://www.w3.org/2000/01/rdf-schema#label" : [ { 
+      "type" : "literal" ,
+      "value" : "mi pham 'jam dbyangs rnam rgyal rgya mtsho/" ,
+      "lang" : "bo-x-ewts"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NMA6CD236578CFFC3E" : { 
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/PersonCommonName"
+    }
+     ] ,
+    "http://www.w3.org/2000/01/rdf-schema#label" : [ { 
+      "type" : "literal" ,
+      "value" : "'ju mi pham/" ,
+      "lang" : "bo-x-ewts"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/EV60F35FA19AB6B58C" : { 
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/PersonOccupiesSeat"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/eventWhere" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/G16"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NTBDF3CD225EB56E54" : { 
+    "http://purl.bdrc.io/ontology/core/noteSource" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/MW23468"
+    }
+     ] ,
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/Note"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/contentLocationStatement" : [ { 
+      "type" : "literal" ,
+      "value" : "v. 4, 606 p."
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/noteText" : [ { 
+      "type" : "literal" ,
+      "value" : "the name blo gros dri med 'jam dpal dgyes pa'i rdo rje is existed in" ,
+      "lang" : "en"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/EVD78850EAD4DC0412" : { 
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/PersonOccupiesSeat"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/eventWhere" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/G3219"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/EV41FDF59FA01C667F" : { 
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/PersonDeath"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/eventWhen" : [ { 
+      "type" : "literal" ,
+      "value" : "1912" ,
+      "datatype" : "http://id.loc.gov/datatypes/edtf/EDTF"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/onYear" : [ { 
+      "type" : "literal" ,
+      "value" : "1912" ,
+      "datatype" : "http://www.w3.org/2001/XMLSchema#gYear"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NTBD75F6E0E9B1507F" : { 
+    "http://purl.bdrc.io/ontology/core/noteSource" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/MW19803"
+    }
+     ] ,
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/Note"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/contentLocationStatement" : [ { 
+      "type" : "literal" ,
+      "value" : "p. 937"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/noteText" : [ { 
+      "type" : "literal" ,
+      "value" : "source contains brief biography" ,
+      "lang" : "en"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NT1AEC7D4AFC26A929" : { 
+    "http://purl.bdrc.io/ontology/core/noteSource" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/MW19801"
+    }
+     ] ,
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/Note"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/contentLocationStatement" : [ { 
+      "type" : "literal" ,
+      "value" : "p. 651"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NM532E165048F63CA6" : { 
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/PersonPersonalName"
+    }
+     ] ,
+    "http://www.w3.org/2000/01/rdf-schema#label" : [ { 
+      "type" : "literal" ,
+      "value" : "blo gros dri med 'jam dpal dgyes pa'i rdo rje/" ,
+      "lang" : "bo-x-ewts"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/EVEAD78B6178D2F382" : { 
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/PersonOccupiesSeat"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/eventWhere" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/G289"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/P252" : { 
+    "http://purl.bdrc.io/ontology/core/hasParent" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P1607"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P1608"
+    }
+     ] ,
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/Person"
+    }
+     ] ,
+    "http://www.w3.org/2002/07/owl#sameAs" : [ { 
+      "type" : "uri" ,
+      "value" : "http://www.wikidata.org/entity/Q613140"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://api.treasuryoflives.org/resource/TOLP4228"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://viaf.org/viaf/66573468"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/personGender" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/GenderMale"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/personEvent" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/EV60F35FA19AB6B58C"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/EVD78850EAD4DC0412"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/EV1588C79E5A87B903"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/EV41FDF59FA01C667F"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/EVEAD78B6178D2F382"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/note" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NTB697DD5A1C78FC8C"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NT9D4CCC9B689D5BC0"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NT957AFBDD15B03DAD"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NTBDF3CD225EB56E54"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NT8313F2062902F17D"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NTBD75F6E0E9B1507F"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NT1AEC7D4AFC26A929"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NTEABDA0C6C37C9B55"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NT015DD710759B30EB"
+    }
+     ] ,
+    "http://www.w3.org/2004/02/skos/core#prefLabel" : [ { 
+      "type" : "literal" ,
+      "value" : "'ju mi pham 'jam dbyangs rnam rgyal rgya mtsho/" ,
+      "lang" : "bo-x-ewts"
+    }
+    , { 
+      "type" : "literal" ,
+      "value" : "菊·弥旁降央朗吉嘉措" ,
+      "lang" : "zh-Hans"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/associatedTradition" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/TraditionNyingma"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/hasFather" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P1607"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/tmp/associatedCentury" : [ { 
+      "type" : "literal" ,
+      "value" : "20" ,
+      "datatype" : "http://www.w3.org/2001/XMLSchema#integer"
+    }
+    , { 
+      "type" : "literal" ,
+      "value" : "19" ,
+      "datatype" : "http://www.w3.org/2001/XMLSchema#integer"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/hasMother" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P1608"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/personStudentOf" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P6744"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P264"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P2JM324"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P270"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P7359"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P6026"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P9737"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P258"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P2JM492"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P8693"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/personName" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NM6C23B42550555D2F"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NMDD63137419D5CB36"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NMD7121DC43884E01E"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NMF803AFE699703B7F"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NM1763F555D7145EA6"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NMA6CD236578CFFC3E"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NM3EF82ECCD36D946A"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NM532E165048F63CA6"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NM8A1608EB6FE908F8"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/NMDDB0BBCAC32E17ED"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/personTeacherOf" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P560"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P8704"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P6955"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P6002"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P724"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P625"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P6169"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P8431"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P8LS12196"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P8695"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P4996"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P6961"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P699"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P235"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P5970"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P5786"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P925"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P2JM328"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P4PD2808"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P8028"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P1271"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P7359"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P2JM332"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P2360"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P6744"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P6306"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P1PD76610"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P6962"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P8LS76436"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P2JM284"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P6049"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P6958"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P6243"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P723"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P6067"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P701"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P620"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P248"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P4995"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P11MS246"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P706"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P2JM511"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P5054"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P5999"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P8LS12329"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P2JM331"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P2JM492"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/tmp/entityScore" : [ { 
+      "type" : "literal" ,
+      "value" : "17868" ,
+      "datatype" : "http://www.w3.org/2001/XMLSchema#integer"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/kinWith" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P1607"
+    }
+    , { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/P1608"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NMD7121DC43884E01E" : { 
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/PersonPrimaryTitle"
+    }
+     ] ,
+    "http://www.w3.org/2000/01/rdf-schema#label" : [ { 
+      "type" : "literal" ,
+      "value" : "'ju mi pham 'jam dbyangs rnam rgyal rgya mtsho/" ,
+      "lang" : "bo-x-ewts"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NT9D4CCC9B689D5BC0" : { 
+    "http://purl.bdrc.io/ontology/core/noteSource" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/MW19835"
+    }
+     ] ,
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/Note"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/contentLocationStatement" : [ { 
+      "type" : "literal" ,
+      "value" : "p. 103"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/EV1588C79E5A87B903" : { 
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/PersonBirth"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/eventWhere" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/G622"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/onYear" : [ { 
+      "type" : "literal" ,
+      "value" : "1846" ,
+      "datatype" : "http://www.w3.org/2001/XMLSchema#gYear"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/eventWhen" : [ { 
+      "type" : "literal" ,
+      "value" : "1846" ,
+      "datatype" : "http://id.loc.gov/datatypes/edtf/EDTF"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NM8A1608EB6FE908F8" : { 
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/PersonPersonalName"
+    }
+     ] ,
+    "http://www.w3.org/2000/01/rdf-schema#label" : [ { 
+      "type" : "literal" ,
+      "value" : "blo gros dri med/" ,
+      "lang" : "bo-x-ewts"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NTEABDA0C6C37C9B55" : { 
+    "http://purl.bdrc.io/ontology/core/noteSource" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/MW21015"
+    }
+     ] ,
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/Note"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/contentLocationStatement" : [ { 
+      "type" : "literal" ,
+      "value" : "p. 428"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/noteText" : [ { 
+      "type" : "literal" ,
+      "value" : "d. 1912" ,
+      "lang" : "en"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NM6C23B42550555D2F" : { 
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/PersonOfficeTitle"
+    }
+     ] ,
+    "http://www.w3.org/2000/01/rdf-schema#label" : [ { 
+      "type" : "literal" ,
+      "value" : "rdzogs chen mkhan rabs 12" ,
+      "lang" : "bo-x-ewts"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NTB697DD5A1C78FC8C" : { 
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/Note"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/noteText" : [ { 
+      "type" : "literal" ,
+      "value" : "Teachers (not entered): Dbang-chen-dgyes-rab-rdo-rje.\nGsung 'bum in 32 + volumes, most printed in Sde-dge.\nStudents (not entered): Rdo-sprul Rdo-rje, Gter-ston Bsod-rgyal.\nDate according to Tshad ma'i 'byung gnas: ????-1911.\nBiography in Sman yig phyogs bsgrigs. -- Khreng tu'u : Si khron Mi rigs Dpe skrun Khang, 1992. 3, 4, 42, 706 p.  ('Ju Mi pham gyi gsung 'bum gces btus) ISBN 7540904356. pp. 1-42 (3rd group) by one Bkras-mthong A-kSa-ra-sa-mu-dra." ,
+      "lang" : "en"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NT957AFBDD15B03DAD" : { 
+    "http://purl.bdrc.io/ontology/core/noteSource" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/MW20029"
+    }
+     ] ,
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/Note"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/contentLocationStatement" : [ { 
+      "type" : "literal" ,
+      "value" : "p. 149"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/noteText" : [ { 
+      "type" : "literal" ,
+      "value" : "brief biography\nstudents not identified with precision:\nkaH thog si tu chos kyi 'byung gnas\nkarma yang sprul" ,
+      "lang" : "en"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NM1763F555D7145EA6" : { 
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/PersonSecretInitiatoryName"
+    }
+     ] ,
+    "http://www.w3.org/2000/01/rdf-schema#label" : [ { 
+      "type" : "literal" ,
+      "value" : "'jam dpal dgyes pa'i rdo rje/" ,
+      "lang" : "bo-x-ewts"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NMDDB0BBCAC32E17ED" : { 
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/PersonOtherName"
+    }
+     ] ,
+    "http://www.w3.org/2000/01/rdf-schema#label" : [ { 
+      "type" : "literal" ,
+      "value" : "菊·弥旁降央朗吉嘉措" ,
+      "lang" : "zh-Hans"
+    }
+     ]
+  }
+   ,
+  "http://purl.bdrc.io/resource/NT015DD710759B30EB" : { 
+    "http://purl.bdrc.io/ontology/core/noteSource" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/resource/MW27401"
+    }
+     ] ,
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ { 
+      "type" : "uri" ,
+      "value" : "http://purl.bdrc.io/ontology/core/Note"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/contentLocationStatement" : [ { 
+      "type" : "literal" ,
+      "value" : "p. 425-439"
+    }
+     ] ,
+    "http://purl.bdrc.io/ontology/core/noteText" : [ { 
+      "type" : "literal" ,
+      "value" : "biodata\n\n-Composed his famous nges shes sgron me at the age of 7. \n- At 12 he began study at 'ju mo hor gsang sngags bshad sgrub chos gling. \n- At 15 is said to have had a breakthrough experience that led to his \"omniscience\" after supplicating Manjushri while reading an obscure book on astrology/numerology/rain-making (dbyangs 'char).  During this same period he undertakes a retreat of 18 months at 'ju nyung ri khrod where he has a visionary experience of Manjushri.  It is said that after this period he had absolute facility with all intellectual topics. \n- At 18 he flees the destruction of the Nyarong War and travels to his ancestral homeland of mgo log.\n- At 19 he embarks on an extensive pilgrimage to Central Tibet, including dga' ldan monastery where he stays for one month.  During this pilgrimage he is said to make considerable progress in meditation.  \n- At 22 he arrives at rdzogs chen monastery where he meets many of the best minds of his generation, including his main root gurus and lifelong associates. \n\n(note added by J. McClellan)" ,
+      "lang" : "en"
+    }
+     ]
+  }
+}

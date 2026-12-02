@@ -68,7 +68,7 @@ export type Segment = z.infer<typeof SegmentSchema>;
 export const EditionRefSchema = z.object({
   id: z.string(),
   language: z.string(),
-  translator: z.string(),
+  translator: z.string().optional(),
   isRoot: z.boolean(),
   segmented: z.boolean().describe("True when passages can be cited segment by segment"),
 });
@@ -81,6 +81,13 @@ export const ParallelSchema = z.object({
   relation: z.enum(["full", "partial", "resembling"]),
 });
 export type Parallel = z.infer<typeof ParallelSchema>;
+
+/** A record in this or another source about the same thing, for example the author's catalogue entry. */
+export const RelatedSchema = z.object({
+  id: z.string().describe("Record id to pass to `fetch`"),
+  label: z.string(),
+});
+export type Related = z.infer<typeof RelatedSchema>;
 
 export const TextStatusSchema = z.enum(["included", "withheld"]);
 
@@ -100,6 +107,7 @@ export const SourceRecordSchema = z.object({
     nextId: z.string().optional().describe("Fetch this id for the following segments"),
     editions: z.array(EditionRefSchema).optional(),
     parallels: z.array(ParallelSchema).optional(),
+    related: z.array(RelatedSchema).optional(),
     summary: z.string().optional(),
   }),
 });

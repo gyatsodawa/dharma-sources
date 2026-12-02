@@ -1,5 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
+import { BdrcAdapter } from "./adapters/bdrc/adapter.ts";
+import { LotsawaHouseAdapter } from "./adapters/lotsawahouse/adapter.ts";
 import { SuttaCentralAdapter } from "./adapters/suttacentral/adapter.ts";
 import type { SourceAdapter } from "./core/adapter.ts";
 import type { FetchLike } from "./core/http.ts";
@@ -40,12 +42,12 @@ export interface CreateServerOptions {
 }
 
 export function createRegistry(options: CreateServerOptions = {}): SourceRegistry {
+  const shared = { userAgent: USER_AGENT, ...(options.fetch ? { fetch: options.fetch } : {}) };
   return new SourceRegistry(
     options.adapters ?? [
-      new SuttaCentralAdapter({
-        userAgent: USER_AGENT,
-        ...(options.fetch ? { fetch: options.fetch } : {}),
-      }),
+      new SuttaCentralAdapter(shared),
+      new LotsawaHouseAdapter(shared),
+      new BdrcAdapter(shared),
     ],
   );
 }
@@ -89,7 +91,7 @@ export function createServer(options: CreateServerOptions = {}): McpServer {
     {
       title: "Fetch a source record",
       description:
-        'Fetch one record by id: a work ("sc:mn10"), an edition ("sc:mn10/en/sujato") or a passage ("sc:mn10/en/sujato:1.1-1.6"). Returns the text with segment references when the licence allows, and always the citation and canonical URL. Long texts are paged; follow `metadata.nextId`.',
+        'Fetch one record by id: a work ("sc:mn10"), an edition ("sc:mn10/en/sujato", "lh:words-of-the-buddha/heart-sutra") or a passage ("sc:mn10/en/sujato:1.1-1.6", "lh:words-of-the-buddha/heart-sutra:3-5"), or a catalogue record ("bdrc:P252"). Returns the text with segment or paragraph references when the licence allows, and always the citation and canonical URL. Long texts are paged; follow `metadata.nextId`. `metadata.related` lists records to fetch next, such as the author\'s BDRC entry.',
       inputSchema: z.object({
         id: z.string().min(1).describe("Record id from `search` or `resolve_work`"),
       }),
@@ -107,7 +109,7 @@ export function createServer(options: CreateServerOptions = {}): McpServer {
     {
       title: "Resolve a citation to a work",
       description:
-        'Turn a citation as people write it ("MN 10", "SN 47.18", "Dhp 1") into the work it names, with its editions and its parallels in other canons. Use this to check that a cited text exists before quoting it.',
+        'Turn a citation as people write it ("MN 10", "SN 47.18", "Dhp 1"), a BDRC id ("bdr:P252") or a Lotsawa House URL into the record it names, with its editions and its parallels in other canons. Use this to check that a cited text exists before quoting it.',
       inputSchema: z.object({
         reference: z.string().min(1).describe('Citation or catalogue number, for example "MN 10"'),
       }),
@@ -177,24 +179,31 @@ function renderSearch(
 
 /** Text form of a record for clients that ignore structured content: the citation always travels with the text. */
 export function renderRecord(record: SourceRecord): string {
-  const { citation, textStatus, textStatusReason, editions, parallels, nextId } = record.metadata;
+  const { citation, textStatus, textStatusReason, editions, parallels, related, summary, nextId } =
+    record.metadata;
   const lines = [record.title, `id: ${record.id}`, `url: ${record.url}`];
   if (citation.translator) lines.push(`translator: ${citation.translator}`);
   if (citation.edition) lines.push(`edition: ${citation.edition}`);
   if (citation.license) lines.push(`licence: ${citation.license.id}`);
+  if (summary) lines.push("", summary);
   if (record.text) lines.push("", record.text);
   else if (textStatus === "withheld") lines.push("", `Text withheld: ${textStatusReason}`);
   if (nextId) lines.push("", `Continues at id: ${nextId}`);
   if (editions?.length) {
     lines.push("", "Editions:");
     for (const e of editions) {
-      lines.push(`- ${e.id} (${e.language}, ${e.translator}${e.segmented ? ", segmented" : ""})`);
+      const by = e.translator ? `, ${e.translator}` : "";
+      lines.push(`- ${e.id} (${e.language}${by}${e.segmented ? ", segmented" : ""})`);
     }
   }
   if (parallels?.length) {
     lines.push("", "Parallels:");
     for (const p of parallels)
       lines.push(`- ${p.reference} [${p.relation}] ${p.title ?? ""} id: ${p.id}`.trim());
+  }
+  if (related?.length) {
+    lines.push("", "Related:");
+    for (const r of related) lines.push(`- ${r.label}: ${r.id}`);
   }
   return lines.join("\n");
 }

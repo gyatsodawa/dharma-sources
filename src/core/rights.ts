@@ -4,6 +4,8 @@ import type { License, Segment, SourceManifest, SourceRecord } from "./model.ts"
 export interface RightsEvidence {
   /** Licence stated by the source for this exact edition, if any. */
   license?: License | undefined;
+  /** Why no licence applies, when the adapter knows better than "none was stated". */
+  withheldBecause?: string | undefined;
 }
 
 export interface RightsDecision {
@@ -28,7 +30,9 @@ export function decideRights(manifest: SourceManifest, evidence: RightsEvidence)
   if (!license) {
     return {
       textAllowed: false,
-      reason: `${manifest.name} states no licence for this edition, so its text is not reproduced. Read it at the source URL.`,
+      reason:
+        evidence.withheldBecause ??
+        `${manifest.name} states no licence for this edition, so its text is not reproduced. Read it at the source URL.`,
     };
   }
   if (!manifest.textLicenseAllowlist.includes(license.id)) {

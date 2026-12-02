@@ -1,0 +1,55 @@
+{
+  "name": "dharma-sources",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Read-only MCP server that lets AI assistants look up authoritative Buddhist sources and cite them verifiably.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@12.18.0",
+  "bin": {
+    "dharma-sources": "./dist/cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "wrangler dev",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "eval": "pnpm build && promptfoo eval -c evals/promptfooconfig.yaml",
+    "eval:model": "pnpm build && promptfoo eval -c evals/model.promptfooconfig.yaml",
+    "inspect": "pnpm build && mcp-inspector --cli node dist/cli.mjs stdio",
+    "check": "pnpm lint && pnpm typecheck && pnpm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "^0.34.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/inspector": "^2.17.0",
+    "@types/node": "^24.19.4",
+    "promptfoo": "^0.126.0",
+    "tsdown": "^0.23.8",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  }
+}

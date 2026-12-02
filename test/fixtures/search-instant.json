@@ -1,0 +1,37 @@
+{
+ "total": 61,
+ "hits": [
+  {
+   "acronym": "AN 1.296–305",
+   "uid": "an1.296-305",
+   "lang": "en",
+   "full_lang": "English",
+   "root_lang": "pli",
+   "name": "Chapter One",
+   "volpage": null,
+   "author": "Bhikkhu Sujato",
+   "author_uid": "sujato",
+   "author_short": "sujato",
+   "is_root": false,
+   "heading": {
+    "title": "Chapter One"
+   },
+   "segmented_uid": null,
+   "is_segmented": false,
+   "is_bilara_text": true,
+   "param_lang": "en",
+   "root_uid": "an",
+   "is_article": false,
+   "param_query": "mindfulness of breathing",
+   "url": "/an1.296-305/en/sujato",
+   "highlight": {
+    "content": [
+     "<a target=\"_blank\" href=\"/an1.296-305/en/sujato#1.3\" id=\"1.3\"><span class=\"reference\">1.3</span></a> Recollection of the teaching. …” “Recollection of the Saṅgha. …” “Recollection of ethical conduct. …” “Recollection of generosity. …” “Recollection of the deities. …” “<strong class=\"highlight\">Mindfulness of breathing</strong>. …” “Mindfulness of death. …” “Mindfulness of the body. …” “Recollection of peace. <br/>"
+    ]
+   },
+   "root_name": "Paṭhamavagga"
+  }
+ ],
+ "suttaplex": [],
+ "fuzzy_dictionary": []
+}

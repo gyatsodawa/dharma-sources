@@ -1,0 +1,202 @@
+{
+ "mn10": [
+  {
+   "type": "full",
+   "resembling": false,
+   "to": {
+    "to": "dn22",
+    "uid": "dn22",
+    "acronym": "DN 22",
+    "root_lang": "pli",
+    "original_title": "Mahāsatipaṭṭhānasutta",
+    "translated_title": "The Long Discourse about the Ways of Attending to Mindfulness"
+   }
+  },
+  {
+   "type": "full",
+   "resembling": false,
+   "to": {
+    "to": "ea12.1",
+    "uid": "ea12.1",
+    "acronym": "EA 12.1",
+    "root_lang": "lzh",
+    "original_title": "?",
+    "translated_title": "The One Way In Sūtra"
+   }
+  },
+  {
+   "type": "full",
+   "resembling": false,
+   "to": {
+    "to": "ma98",
+    "uid": "ma98",
+    "acronym": "MA 98",
+    "root_lang": "lzh",
+    "original_title": "念處",
+    "translated_title": null
+   }
+  },
+  {
+   "type": "full",
+   "resembling": false,
+   "to": {
+    "to": "sht",
+    "uid": "sht-sutta11",
+    "acronym": "SHT Sutta 11",
+    "root_lang": "san",
+    "original_title": "",
+    "translated_title": null
+   }
+  },
+  {
+   "type": "full",
+   "resembling": true,
+   "to": {
+    "to": "ma31",
+    "uid": "ma31",
+    "acronym": "MA 31",
+    "root_lang": "lzh",
+    "original_title": "分別聖諦",
+    "translated_title": null
+   }
+  },
+  {
+   "type": "full",
+   "resembling": true,
+   "to": {
+    "to": "ma81",
+    "uid": "ma81",
+    "acronym": "MA 81",
+    "root_lang": "lzh",
+    "original_title": "念身",
+    "translated_title": null
+   }
+  },
+  {
+   "type": "full",
+   "resembling": true,
+   "to": {
+    "to": "mn119",
+    "uid": "mn119",
+    "acronym": "MN 119",
+    "root_lang": "pli",
+    "original_title": "Kāyagatāsatisutta",
+    "translated_title": "Mindfulness of the Body"
+   }
+  },
+  {
+   "type": "full",
+   "resembling": true,
+   "to": {
+    "to": "t32",
+    "uid": "t32",
+    "acronym": "T 32",
+    "root_lang": "lzh",
+    "original_title": "四諦",
+    "translated_title": null
+   }
+  }
+ ],
+ "mn10#44.1": [
+  {
+   "type": "full",
+   "resembling": false,
+   "to": {
+    "to": "dn22#17.1",
+    "uid": "dn22",
+    "acronym": "DN 22",
+    "root_lang": "pli",
+    "original_title": "Mahāsatipaṭṭhānasutta",
+    "translated_title": "The Long Discourse about the Ways of Attending to Mindfulness"
+   }
+  },
+  {
+   "type": "full",
+   "resembling": false,
+   "to": {
+    "to": "mn9#14",
+    "uid": "mn9",
+    "acronym": "MN 9",
+    "root_lang": "pli",
+    "original_title": "Sammādiṭṭhisutta",
+    "translated_title": "Right View"
+   }
+  }
+ ],
+ "mn10#47.1": [
+  {
+   "type": "full",
+   "resembling": false,
+   "to": {
+    "to": "dn22#22.24",
+    "uid": "dn22",
+    "acronym": "DN 22",
+    "root_lang": "pli",
+    "original_title": "Mahāsatipaṭṭhānasutta",
+    "translated_title": "The Long Discourse about the Ways of Attending to Mindfulness"
+   }
+  },
+  {
+   "type": "full",
+   "resembling": false,
+   "to": {
+    "to": "sn47.1#2.1",
+    "uid": "sn47.1",
+    "acronym": "SN 47.1",
+    "root_lang": "pli",
+    "original_title": "Ambapālisutta",
+    "translated_title": "Ambapali"
+   }
+  },
+  {
+   "type": "mention",
+   "resembling": false,
+   "to": {
+    "to": "kv1.9#10.1",
+    "uid": "kv1.9",
+    "acronym": "Kv 1.9",
+    "root_lang": "pli",
+    "original_title": "Satipaṭṭhānakathā",
+    "translated_title": "Of Applications in Mindfulness"
+   }
+  }
+ ],
+ "mn10#10.1": [
+  {
+   "type": "full",
+   "resembling": false,
+   "to": {
+    "to": "dn22#5.1",
+    "uid": "dn22",
+    "acronym": "DN 22",
+    "root_lang": "pli",
+    "original_title": "Mahāsatipaṭṭhānasutta",
+    "translated_title": "The Long Discourse about the Ways of Attending to Mindfulness"
+   }
+  },
+  {
+   "type": "mention",
+   "resembling": false,
+   "to": {
+    "to": "ne17#22.1",
+    "uid": "ne17",
+    "acronym": "Ne 17",
+    "root_lang": "pli",
+    "original_title": "Adhiṭṭhānahāravibhaṅga",
+    "translated_title": "Counter-Demonstrative Subsection (Continued)"
+   }
+  },
+  {
+   "type": "mention",
+   "resembling": false,
+   "to": {
+    "to": "vb7#2.1",
+    "uid": "vb7",
+    "acronym": "Vb 7",
+    "root_lang": "pli",
+    "original_title": "Satipaṭṭhānavibhaṅga",
+    "translated_title": "Analysis of the Foundations of Mindfulness"
+   }
+  }
+ ]
+}

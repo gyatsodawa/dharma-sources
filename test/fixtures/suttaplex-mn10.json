@@ -1,0 +1,89 @@
+[
+ {
+  "acronym": "MN 10",
+  "alt_acronym": null,
+  "volpages": "PTS MN 1.55, PTS 1.56, PTS 1.57, PTS 1.58, PTS 1.59, PTS 1.60, PTS 1.61, PTS 1.62, PTS 1.63",
+  "alt_volpages": null,
+  "uid": "mn10",
+  "blurb": "Here the Buddha details the seventh factor of the noble eightfold path, mindfulness meditation. This collects many of the meditation teachings found throughout the canon, especially the foundational practices focusing on the body, and is regarded as one of the most important meditation discourses.",
+  "difficulty": {
+   "name": "intermediate",
+   "level": 2
+  },
+  "original_title": "Satipaṭṭhānasutta",
+  "root_lang": "pli",
+  "root_lang_name": "Pāli",
+  "type": "leaf",
+  "translated_title": "The Discourse on Mindfulness Meditation ",
+  "translations": [
+   {
+    "lang": "pli",
+    "lang_name": "Pāli",
+    "is_root": true,
+    "author": "Mahāsaṅgīti Tipiṭaka Buddhavasse 2500",
+    "author_short": "ms",
+    "author_uid": "ms",
+    "publication_date": null,
+    "id": "mn10_root-pli-ms",
+    "segmented": true,
+    "title": null,
+    "volpage": null,
+    "has_comment": false
+   },
+   {
+    "lang": "de",
+    "lang_name": "Deutsch",
+    "is_root": false,
+    "author": "Sabbamitta",
+    "author_short": "sabbamitta",
+    "author_uid": "sabbamitta",
+    "publication_date": "2019",
+    "id": "mn10_translation-de-sabbamitta",
+    "segmented": true,
+    "title": "Achtsamkeitsmeditation ",
+    "volpage": null,
+    "has_comment": false
+   },
+   {
+    "lang": "en",
+    "lang_name": "English",
+    "is_root": false,
+    "author": "Bhikkhu Sujato",
+    "author_short": "sujato",
+    "author_uid": "sujato",
+    "publication_date": "2018",
+    "id": "mn10_translation-en-sujato",
+    "segmented": true,
+    "title": "The Discourse on Mindfulness Meditation ",
+    "volpage": null,
+    "has_comment": true
+   },
+   {
+    "author": "I.B. Horner",
+    "author_short": "Horner",
+    "author_uid": "horner",
+    "has_comment": false,
+    "id": "en_mn10_horner",
+    "is_root": false,
+    "lang": "en",
+    "lang_name": "English",
+    "publication_date": "1954–9",
+    "segmented": false,
+    "volpage": null,
+    "title": "Discourse on the Applications of Mindfulness"
+   }
+  ],
+  "parallel_count": 16,
+  "biblio": null,
+  "priority_author_uid": "sujato",
+  "verseNo": "",
+  "previous": {
+   "name": "Right View ",
+   "uid": "mn9"
+  },
+  "next": {
+   "name": "The Shorter Discourse on the Lion’s Roar ",
+   "uid": "mn11"
+  }
+ }
+]

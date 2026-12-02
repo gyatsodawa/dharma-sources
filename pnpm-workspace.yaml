@@ -1,0 +1,12 @@
+# Install scripts are blocked by default; only the entries set to true may run.
+allowBuilds:
+  esbuild: true
+  workerd: true
+  core-js-pure: false
+  "@modelcontextprotocol/inspector": false
+minimumReleaseAgeExclude:
+  - "@cloudflare/workers-utils@0.60.0"
+  - miniflare@5.20261129.0-beta
+  - rolldown-plugin-dts@0.30.3
+  - tsdown@0.23.8
+  - wrangler@4.170.0

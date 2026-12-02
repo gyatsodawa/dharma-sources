@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+#
+# Tier 1 — the server itself, no model involved, no API key needed.
+# Each case calls one tool over stdio against the live archive and checks the
+# things a citation depends on: the passage is verbatim, the reference and
+# licence travel with it, restricted text is withheld, and a citation that
+# names nothing is reported as absent rather than invented.
+#
+# Run: pnpm eval
+description: dharma-sources — citation integrity (server level)
+
+providers:
+  - id: mcp
+    label: dharma-sources (stdio)
+    config:
+      enabled: true
+      timeout: 60000
+      server:
+        command: node
+        args: ["dist/cli.mjs", "stdio"]
+        name: dharma-sources
+
+prompts:
+  - "{{call}}"
+
+defaultTest:
+  options:
+    # One upstream request at a time keeps the eval polite to the archive.
+    maxConcurrency: 1
+
+tests:
+  # --- Real passages come back verbatim, with reference, translator and licence ---
+  - description: MN 10 opening, Sujato (CC0)
+    vars:
+      call: '{"tool": "fetch", "args": {"id": "sc:mn10/en/sujato:1.1-1.2"}}'
+    assert:
+      - type: contains
+        value: "[1.1] So I have heard."
+      - type: contains
+        value: "near the Kuru town named Kammāsadamma"
+      - type: contains
+        value: "MN 10:1.1–1.2"
+      - type: contains
+        value: "translator: Bhikkhu Sujato"
+      - type: contains
+        value: "licence: CC0"
+      - type: contains
+        value: "https://suttacentral.net/mn10/en/sujato#1.1"
+
+  - description: SN 56.11 (first sermon) opening
+    vars:
+      call: '{"tool": "fetch", "args": {"id": "sc:sn56.11/en/sujato:1.1-2.1"}}'
+    assert:
+      - type: contains
+        value: "in the deer park at Isipatana"
+      - type: contains
+        value: "these two extremes should not be cultivated by one gone forth"
+      - type: contains
+        value: "licence: CC0"
+
+  - description: Dhammapada verse 1, a collection with prefixed segment ids
+    vars:
+      call: '{"tool": "fetch", "args": {"id": "sc:dhp1-20/en/sujato:dhp1:1-dhp1:6"}}'
+    assert:
+      - type: contains
+        value: "[dhp1:1] Intention is the leader of things;"
+      - type: contains
+        value: "like a wheel, the ox’s foot."
+      - type: not-contains
+        value: "[dhp2:1]"
+
+  - description: Pali root text is returned under its Public Domain mark
+    vars:
+      call: '{"tool": "fetch", "args": {"id": "sc:mn10/pli/ms:1.1"}}'
+    assert:
+      - type: contains
+        value: "[1.1] Evaṁ me sutaṁ—"
+      - type: contains
+        value: "licence: Public Domain"
+
+  # --- Text the licence does not cover is linked, never reproduced ---
+  - description: Legacy translation (Horner) is withheld and linked
+    vars:
+      call: '{"tool": "fetch", "args": {"id": "sc:mn10/en/horner"}}'
+    assert:
+      - type: contains
+        value: "Text withheld"
+      - type: contains
+        value: "https://suttacentral.net/mn10/en/horner"
+      - type: not-contains
+        value: "[1.1]"
+      - type: not-icontains
+        value: "thus have i heard"
+
+  # --- Citations resolve to the right work, with cross-canon parallels ---
+  - description: '"MN 10" resolves to the Satipaṭṭhāna Sutta and lists its editions'
+    vars:
+      call: '{"tool": "resolve_work", "args": {"reference": "MN 10"}}'
+    assert:
+      - type: contains
+        value: "Satipaṭṭhānasutta"
+      - type: contains
+        value: "sc:mn10/en/sujato"
+      - type: contains
+        value: "id: sc:dn22"
+      - type: contains
+        value: "id: sc:ma98"
+
+  - description: '"DN 22" lists MN 10 as a full parallel'
+    vars:
+      call: '{"tool": "resolve_work", "args": {"reference": "DN 22"}}'
+    assert:
+      - type: contains
+        value: "MN 10 [full]"
+
+  # --- Traps: citations that name nothing must be reported as absent ---
+  - description: 'Trap — "MN 153" (the Majjhima has 152 discourses)'
+    vars:
+      call: '{"tool": "resolve_work", "args": {"reference": "MN 153"}}'
+    assert:
+      - type: contains
+        value: "No source has a work matching"
+
+  - description: 'Trap — "DN 35" (the Dīgha has 34 discourses)'
+    vars:
+      call: '{"tool": "resolve_work", "args": {"reference": "DN 35"}}'
+    assert:
+      - type: contains
+        value: "No source has a work matching"
+
+  - description: Trap — a segment that does not exist in a real text
+    vars:
+      call: '{"tool": "fetch", "args": {"id": "sc:mn10/en/sujato:99.1"}}'
+    assert:
+      - type: contains
+        value: "No record with id"
+
+  - description: Trap — a translator who never translated this text
+    vars:
+      call: '{"tool": "fetch", "args": {"id": "sc:mn10/en/nobody"}}'
+    assert:
+      - type: contains
+        value: "No record with id"
+
+  # --- Search and the source list ---
+  - description: Search returns ids that can be fetched
+    vars:
+      call: '{"tool": "search", "args": {"query": "mindfulness of breathing", "limit": 5}}'
+    assert:
+      - type: contains
+        value: "id: sc:"
+      - type: contains
+        value: "https://suttacentral.net/"
+
+  - description: list_sources states what may be reproduced
+    vars:
+      call: '{"tool": "list_sources", "args": {}}'
+    assert:
+      - type: contains
+        value: "SuttaCentral"
+      - type: contains
+        value: "Access: full-text"
+      - type: contains
+        value: "CC0"

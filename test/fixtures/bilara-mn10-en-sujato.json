@@ -1,0 +1,44 @@
+{
+ "root_text": {
+  "mn10:0.1": "Majjhima Nikāya 10 ",
+  "mn10:0.2": "Satipaṭṭhānasutta ",
+  "mn10:1.1": "Evaṁ me sutaṁ—",
+  "mn10:1.2": "ekaṁ samayaṁ bhagavā kurūsu viharati kammāsadhammaṁ nāma kurūnaṁ nigamo. ",
+  "mn10:1.3": "Tatra kho bhagavā bhikkhū āmantesi: ",
+  "mn10:1.4": "“bhikkhavo”ti. ",
+  "mn10:1.5": "“Bhadante”ti te bhikkhū bhagavato paccassosuṁ. ",
+  "mn10:1.6": "Bhagavā etadavoca: ",
+  "mn10:2.1": "“Ekāyano ayaṁ, bhikkhave, maggo sattānaṁ visuddhiyā, sokaparidevānaṁ samatikkamāya, dukkhadomanassānaṁ atthaṅgamāya, ñāyassa adhigamāya, nibbānassa sacchikiriyāya, yadidaṁ cattāro satipaṭṭhānā. ",
+  "mn10:3.1": "Katame cattāro? ",
+  "mn10:3.2": "Idha, bhikkhave, bhikkhu kāye kāyānupassī viharati ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṁ; ",
+  "mn10:3.3": "vedanāsu vedanānupassī viharati ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṁ; "
+ },
+ "translation_text": {
+  "mn10:0.1": "Middle Discourses 10 ",
+  "mn10:0.2": "Mindfulness Meditation ",
+  "mn10:1.1": "So I have heard. ",
+  "mn10:1.2": "At one time the Buddha was staying in the land of the Kurus, near the Kuru town named Kammāsadamma. ",
+  "mn10:1.3": "There the Buddha addressed the mendicants, ",
+  "mn10:1.4": "“Mendicants!” ",
+  "mn10:1.5": "“Venerable sir,” they replied. ",
+  "mn10:1.6": "The Buddha said this: ",
+  "mn10:2.1": "“Mendicants, the four kinds of mindfulness meditation are the path to convergence. They are in order to purify sentient beings, to get past sorrow and crying, to make an end of pain and sadness, to discover the system, and to realize extinguishment. ",
+  "mn10:3.1": "What four? ",
+  "mn10:3.2": "It’s when a mendicant meditates by observing an aspect of the body—keen, aware, and mindful, rid of covetousness and displeasure for the world. ",
+  "mn10:3.3": "They meditate observing an aspect of feelings—keen, aware, and mindful, rid of covetousness and displeasure for the world. "
+ },
+ "keys_order": [
+  "mn10:0.1",
+  "mn10:0.2",
+  "mn10:1.1",
+  "mn10:1.2",
+  "mn10:1.3",
+  "mn10:1.4",
+  "mn10:1.5",
+  "mn10:1.6",
+  "mn10:2.1",
+  "mn10:3.1",
+  "mn10:3.2",
+  "mn10:3.3"
+ ]
+}

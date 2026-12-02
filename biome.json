@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!test/fixtures", "!worker-configuration.d.ts"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "linter": {
+    "rules": { "preset": "none" },
+    "domains": { "test": "recommended" }
+  },
+  "overrides": [
+    {
+      "includes": ["src/core/**", "src/adapters/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["node:*", "agents", "agents/*", "cloudflare:*"],
+                    "message": "core and adapters must stay runtime-independent; put runtime code in src/entry."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

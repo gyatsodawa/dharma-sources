@@ -41,6 +41,7 @@ pnpm dev                                               # run the HTTP endpoint a
 ```bash
 pnpm check   # lint (Biome), types (TypeScript), tests (Vitest)
 pnpm eval    # citation-integrity evals (Promptfoo) against the live archive
+pnpm eval:model  # the same questions put to Claude, GPT and Gemini with and without this server
 ```
 
 `src/core` and `src/adapters` are runtime-independent; `src/entry` holds the stdio, command-line and

@@ -4,5 +4,18 @@
   "main": "src/entry/worker.ts",
   "compatibility_date": "2026-11-25",
   "compatibility_flags": ["nodejs_compat"],
-  "observability": { "enabled": true }
+  "upload_source_maps": true,
+  "observability": { "enabled": true },
+  // One public address only.
+  "routes": [{ "pattern": "dharma-sources.gyatsodawa.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "ratelimits": [
+    {
+      // 60 requests a minute per client address, in each Cloudflare location.
+      "name": "LIMITER",
+      "namespace_id": "4310271",
+      "simple": { "limit": 60, "period": 60 }
+    }
+  ]
 }

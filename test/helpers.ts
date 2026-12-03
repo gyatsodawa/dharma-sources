@@ -19,9 +19,33 @@ export const ROUTES: Record<string, string> = {
   "www.lotsawahouse.org/tibetan-masters/golok-serta-rinpoche/calling-guru-from-afar":
     fixture("lh-calling-guru.html"),
   "www.lotsawahouse.org/tibetan-masters/mipham/placeholder-prayer": fixture("lh-reproduced.html"),
+  "/suttaplex/ma98": fixture("suttaplex-ma98.json"),
+  ...cbeta({
+    "works?work=T0251": "works-T0251.json",
+    "works?work=Y0001": "works-Y0001.json",
+    "lines?linehead_start=T08n0251_p0848c07&linehead_end=T08n0251_p0848c10":
+      "lines-T0251-c07-c10.json",
+    "lines?linehead_start=T08n0251_p0848a01&linehead_end=T08n0251_p0848c03":
+      "lines-T0251-a01-c03.json",
+    "lines?linehead_start=Y01n0001_p0001a01&linehead_end=Y01n0001_p0001a01": "lines-Y0001-a01.json",
+    "juans?work=T0251&juan=1": "juans-T0251-1.json",
+    "chinese_tools/sc2tc?q=%E8%89%B2%E5%8D%B3%E6%98%AF%E7%A9%BA": "sc2tc-sekisoku.txt",
+    "search/all_in_one?q=%E8%89%B2%E5%8D%B3%E6%98%AF%E7%A9%BA&rows=3&around=12&fields=work%2Cjuan%2Ctitle%2Cbyline%2Ccanon%2Ckwics":
+      "search-sekisoku.json",
+  }),
   "purl.bdrc.io/resource/P252.json": fixture("bdrc-P252.json"),
   "purl.bdrc.io/resource/WA0RK0529.json": fixture("bdrc-WA0RK0529.json"),
 };
+
+/** CBETA routes include the query string, since one path serves many records. */
+function cbeta(routes: Record<string, string>): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(routes).map(([path, file]) => [
+      `cbdata.dila.edu.tw/stable/${path}`,
+      fixture(`cbeta/${file}`),
+    ]),
+  );
+}
 
 export function fakeFetch(
   routes: Record<string, string> = ROUTES,
@@ -34,8 +58,8 @@ export function fakeFetch(
       url.host === "suttacentral.net"
         ? url.pathname.replace(/^\/api/, "")
         : `${url.host}${url.pathname}`;
-    const body = routes[key];
-    const type = url.host === "www.lotsawahouse.org" ? "text/html" : "application/json";
+    const body = routes[`${key}${url.search}`] ?? routes[key];
+    const type = body?.startsWith("{") || body?.startsWith("[") ? "application/json" : "text/html";
     return body === undefined
       ? new Response('{"error": "Not Found"}', { status: 404 })
       : new Response(body, { status: 200, headers: { "content-type": type } });

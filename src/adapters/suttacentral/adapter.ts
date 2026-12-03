@@ -17,6 +17,7 @@ import {
   parseNativeId,
   passageId,
   referenceToUid,
+  taishoLinehead,
   workId,
 } from "./ids.ts";
 import {
@@ -129,6 +130,10 @@ export class SuttaCentralAdapter implements SourceAdapter {
     const parallels = await this.#parallels(plex.uid);
     const title = workTitle(plex);
     const url = `${SITE}/${plex.uid}`;
+    const linehead =
+      plex.root_lang === "lzh" && plex.volpages
+        ? taishoLinehead(plex.uid, plex.volpages)
+        : undefined;
     return {
       record: {
         id: workId(plex.uid),
@@ -156,6 +161,16 @@ export class SuttaCentralAdapter implements SourceAdapter {
             segmented: t.segmented === true,
           })),
           parallels,
+          ...(linehead
+            ? {
+                related: [
+                  {
+                    id: `cbeta:${linehead}-`,
+                    label: `The Chinese text in CBETA, from ${plex.volpages}`,
+                  },
+                ],
+              }
+            : {}),
         },
       },
       // A work record never carries passage text, so no licence is asserted.

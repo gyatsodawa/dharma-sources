@@ -9,6 +9,8 @@ export interface HttpClientOptions {
   timeoutMs?: number;
   /** Minimum gap between two requests to the same source. */
   minIntervalMs?: number;
+  /** Extra headers an archive asks callers to send, such as a Referer. */
+  headers?: Record<string, string>;
 }
 
 /**
@@ -21,6 +23,7 @@ export class HttpClient {
   readonly #fetch: FetchLike;
   readonly #timeoutMs: number;
   readonly #minIntervalMs: number;
+  readonly #headers: Record<string, string>;
   #nextSlot = 0;
 
   constructor(options: HttpClientOptions) {
@@ -29,6 +32,7 @@ export class HttpClient {
     this.#fetch = options.fetch ?? ((input, init) => fetch(input, init));
     this.#timeoutMs = options.timeoutMs ?? 15_000;
     this.#minIntervalMs = options.minIntervalMs ?? 250;
+    this.#headers = options.headers ?? {};
   }
 
   /** Returns parsed JSON, or `undefined` for a 404. Any other failure is an UpstreamError. */
@@ -58,7 +62,7 @@ export class HttpClient {
     let response: Response;
     try {
       response = await this.#fetch(url, {
-        headers: { accept, "user-agent": this.#userAgent },
+        headers: { ...this.#headers, accept, "user-agent": this.#userAgent },
         signal: AbortSignal.timeout(this.#timeoutMs),
       });
     } catch (cause) {

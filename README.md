@@ -18,11 +18,12 @@ for any teacher or tradition.
 
 ## Sources
 
-| Source                                        | Served                                                                    | Why                                                                                                                                |
-| --------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| [SuttaCentral](https://suttacentral.net)      | Passage text for segmented texts; links for legacy translations           | Segmented translations are CC0 and root texts carry a Public Domain mark; other translations keep their own licences               |
-| [Lotsawa House](https://www.lotsawahouse.org) | Translations from Tibetan, paragraph by paragraph with the Tibetan        | The site licenses its translations CC BY-NC 4.0; texts "reproduced with permission" from another holder are linked, not reproduced |
-| [BDRC](https://www.bdrc.io)                   | Catalogue records of Tibetan works, editions and authors, looked up by id | The catalogue is CC0; scans and e-texts state no reuse licence, so they are linked                                                 |
+| Source                                        | Served                                                                         | Why                                                                                                                                |
+| --------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| [SuttaCentral](https://suttacentral.net)      | Passage text for segmented texts; links for legacy translations                | Segmented translations are CC0 and root texts carry a Public Domain mark; other translations keep their own licences               |
+| [Lotsawa House](https://www.lotsawahouse.org) | Translations from Tibetan, paragraph by paragraph with the Tibetan             | The site licenses its translations CC BY-NC 4.0; texts "reproduced with permission" from another holder are linked, not reproduced |
+| [CBETA](https://www.cbeta.org)                | Chinese canon (Taishō and others) by fascicle or by line, with CBETA citations | CBETA releases these canons under CC BY-NC-SA 4.0; four modern collected works keep their copyright and are linked                 |
+| [BDRC](https://www.bdrc.io)                   | Catalogue records of Tibetan works, editions and authors, looked up by id      | The catalogue is CC0; scans and e-texts state no reuse licence, so they are linked                                                 |
 
 Each source has an adapter that reports what licence the archive states for an edition. One rule in
 `src/core/rights.ts` then decides whether text leaves the server. Text with an unknown or unlisted licence is

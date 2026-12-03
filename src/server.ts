@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
 import { BdrcAdapter } from "./adapters/bdrc/adapter.ts";
+import { CbetaAdapter } from "./adapters/cbeta/adapter.ts";
 import { LotsawaHouseAdapter } from "./adapters/lotsawahouse/adapter.ts";
 import { SuttaCentralAdapter } from "./adapters/suttacentral/adapter.ts";
 import type { SourceAdapter } from "./core/adapter.ts";
@@ -46,6 +47,7 @@ export function createRegistry(options: CreateServerOptions = {}): SourceRegistr
   return new SourceRegistry(
     options.adapters ?? [
       new SuttaCentralAdapter(shared),
+      new CbetaAdapter(shared),
       new LotsawaHouseAdapter(shared),
       new BdrcAdapter(shared),
     ],

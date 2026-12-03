@@ -57,10 +57,26 @@ and Tibetan edition.
 3. Under what terms may e-text passages (for example the Kangyur and Tengyur
    e-texts) be quoted, with attribution and a link back to the scan?
 
+## CBETA (`cbeta`)
+
+**Served now.** Passages from the canons CBETA lists under CC BY-NC-SA 4.0
+(www.cbeta.org/copyright, category A: Taishō, Xuzangjing, Jiaxing and the
+others), unchanged, with the CBETA citation (for example "CBETA, T08, no. 251,
+p. 848c7-10"). Read through the public CBETA API at cbdata.dila.edu.tw, which
+asks callers to send a Referer; we do.
+
+**Held back.** Category B, which CBETA hosts by permission only: the collected
+works of Yinshun (Y), Taixu (TX), Lü Cheng (LC) and Yanpei (YP). Ask their
+holders (for example the Yinshun Cultural and Educational Foundation) if these
+are ever needed.
+
+**To do.** The CBETA API is introducing API keys; calls without a key still
+work during a transition period whose end date is not yet announced. When it is,
+register for a key (cbdata.dila.edu.tw, "登入取得 API key"), store it as a Worker
+secret and send it with each request.
+
 ## Not yet connected
 
-- **84000** (Kangyur and Tengyur in English). Check the licence on the
-  translations and whether quoting passages through this server is allowed;
-  start with catalogue metadata and Tohoku numbers.
-- **CBETA** (Chinese canon). Check the current licence on the CBETA texts for
-  non-commercial reuse, then ask for approval to quote passages.
+- **84000** (Kangyur and Tengyur in English). Each translation states CC BY-NC-ND
+  3.0, which allows unchanged quotation with attribution, so no request is needed
+  to quote. The TEI files are public at github.com/84000/data-tei.

@@ -25,6 +25,8 @@ export const SuttaplexSchema = z.object({
   translated_title: nullish(z.string()),
   root_lang: nullish(z.string()),
   type: nullish(z.string()),
+  /** Printed location, for Chinese texts the Taishō: "T i 582b07". */
+  volpages: nullish(z.string()),
   translations: nullish(z.array(TranslationSchema)),
 });
 export type Suttaplex = z.infer<typeof SuttaplexSchema>;

@@ -1,0 +1,29 @@
+[
+ {
+  "uid": "ma98",
+  "acronym": "MA 98",
+  "original_title": "念處",
+  "translated_title": "The Discourse on the Establishments of Mindfulness ",
+  "root_lang": "lzh",
+  "type": "leaf",
+  "volpages": "T i 582b07",
+  "translations": [
+   {
+    "lang": "lzh",
+    "author": "Taisho Tipitaka",
+    "author_uid": "sct",
+    "is_root": true,
+    "segmented": true,
+    "title": null
+   },
+   {
+    "lang": "en",
+    "author": "Charles Patton",
+    "author_uid": "patton",
+    "is_root": false,
+    "segmented": true,
+    "title": "The Discourse on the Establishments of Mindfulness "
+   }
+  ]
+ }
+]

@@ -70,3 +70,30 @@ export function referenceToUid(reference: string): string | undefined {
   const compact = reference.trim().toLowerCase().replace(/\s+/g, "").replace(/[–—]/g, "-");
   return /^[a-z]+(-[a-z]+)*\d[\d.-]*$/.test(compact) ? compact : undefined;
 }
+
+/** SuttaCentral collections of Chinese texts and the Taishō work that holds each. */
+const TAISHO_WORK: [RegExp, number][] = [
+  [/^da\d/, 1],
+  [/^ma\d/, 26],
+  [/^sa\d/, 99],
+  [/^sa-2\./, 100],
+  [/^sa-3\./, 101],
+  [/^ea\d/, 125],
+];
+const ROMAN: Record<string, number> = { i: 1, v: 5, x: 10, l: 50 };
+
+/**
+ * The CBETA line where a Chinese text on SuttaCentral begins, from its uid and its
+ * printed location: ("ma98", "T i 582b07") → "T01n0026_p0582b07".
+ */
+export function taishoLinehead(uid: string, volpages: string): string | undefined {
+  const at = /^T\s+([ivxl]+)\s+(\d{1,4})([abc])(\d{1,2})/.exec(volpages.trim());
+  if (!at) return undefined;
+  const own = /^t(\d+)$/.exec(uid)?.[1];
+  const work = own ? Number(own) : TAISHO_WORK.find(([pattern]) => pattern.test(uid))?.[1];
+  if (!work) return undefined;
+  const digits = [...(at[1] ?? "")].map((c) => ROMAN[c] ?? 0);
+  const vol = digits.reduce((sum, d, i) => sum + (d < (digits[i + 1] ?? 0) ? -d : d), 0);
+  const pad = (n: number | string, width: number) => String(n).padStart(width, "0");
+  return `T${pad(vol, 2)}n${pad(work, 4)}_p${pad(at[2] ?? "", 4)}${at[3]}${pad(at[4] ?? "", 2)}`;
+}

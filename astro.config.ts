@@ -1,3 +1,4 @@
+import type { AstroUserConfig } from "astro";
 import { defineConfig, fontProviders } from "astro/config";
 
 const LATIN =
@@ -14,31 +15,40 @@ const file = (subset: string, style: string) =>
  * data when it has been built) into dist-site/, which wrangler serves as the
  * Worker's static assets.
  */
-export default defineConfig({
-  site: "https://dharma-sources.gyatsodawa.com",
-  srcDir: "./site",
-  publicDir: "./public",
-  outDir: "./dist-site",
-  i18n: {
-    defaultLocale: "en",
-    locales: ["en", "zh-hans", "zh-hant", "ja", "ko"],
-    routing: { prefixDefaultLocale: false },
-  },
-  // Newsreader, served from the site with a fallback whose metrics are adjusted
-  // to match it, so nothing moves when the font arrives; the Latin faces are
-  // preloaded (see Home.astro).
-  fonts: [
-    {
-      provider: fontProviders.local(),
-      name: "Newsreader",
-      cssVariable: "--font-newsreader",
-      fallbacks: ["Georgia", "serif"],
-      options: {
-        variants: (["normal", "italic"] as const).flatMap((style) => [
-          { src: [file("latin", style)], weight: "200 800", style, unicodeRange: [LATIN] },
-          { src: [file("latin-ext", style)], weight: "200 800", style, unicodeRange: [LATIN_EXT] },
-        ]) as never,
-      },
+// spelled out so the declaration build can name it
+const config: AstroUserConfig<never, never, [ReturnType<typeof fontProviders.local>]> =
+  defineConfig({
+    site: "https://dharma-sources.gyatsodawa.com",
+    srcDir: "./site",
+    publicDir: "./public",
+    outDir: "./dist-site",
+    i18n: {
+      defaultLocale: "en",
+      locales: ["en", "zh-hans", "zh-hant", "ja", "ko"],
+      routing: { prefixDefaultLocale: false },
     },
-  ],
-});
+    // Newsreader, served from the site with a fallback whose metrics are adjusted
+    // to match it, so nothing moves when the font arrives; the Latin faces are
+    // preloaded (see Home.astro).
+    fonts: [
+      {
+        provider: fontProviders.local(),
+        name: "Newsreader",
+        cssVariable: "--font-newsreader",
+        fallbacks: ["Georgia", "serif"],
+        options: {
+          variants: (["normal", "italic"] as const).flatMap((style) => [
+            { src: [file("latin", style)], weight: "200 800", style, unicodeRange: [LATIN] },
+            {
+              src: [file("latin-ext", style)],
+              weight: "200 800",
+              style,
+              unicodeRange: [LATIN_EXT],
+            },
+          ]) as never,
+        },
+      },
+    ],
+  });
+
+export default config;

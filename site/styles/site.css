@@ -12,7 +12,7 @@
   --rule: light-dark(#e1ddd2, #262520);
   --well: light-dark(#eeebe3, #181816);
   --accent: light-dark(#8a5a2b, #c99a62);
-  --serif: "Newsreader Variable", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --serif: var(--font-newsreader);
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -38,25 +38,26 @@
 
 /* each script gets faces drawn for it; Chinese and Japanese serifs come first so their punctuation is full width */
 :root:lang(zh-Hans) {
-  --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Newsreader Variable", serif;
+  --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", var(--font-newsreader);
   --sans:
     ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei",
     sans-serif;
 }
 :root:lang(zh-Hant) {
-  --serif: "Songti TC", "Noto Serif TC", "Source Han Serif TC", "Newsreader Variable", serif;
+  --serif: "Songti TC", "Noto Serif TC", "Source Han Serif TC", var(--font-newsreader);
   --sans:
     ui-sans-serif, system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei",
     sans-serif;
 }
 :root:lang(ja) {
-  --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Newsreader Variable", serif;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", var(--font-newsreader);
   --sans:
     ui-sans-serif, system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP",
     sans-serif;
 }
 :root:lang(ko) {
-  --serif: "Newsreader Variable", "AppleMyungjo", "Nanum Myeongjo", "Noto Serif KR", serif;
+  /* Newsreader for Latin; Hangul falls to the system serif for Korean (AppleMyungjo, Batang, Noto Serif KR) */
+  --serif: var(--font-newsreader);
   --sans:
     ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic",
     sans-serif;
@@ -66,7 +67,7 @@ blockquote[lang="zh-Hant"] {
   font-family: "Songti TC", "Noto Serif TC", "Source Han Serif TC", "Songti SC", serif;
 }
 blockquote[lang="en"] {
-  font-family: "Newsreader Variable", "Iowan Old Style", Palatino, Georgia, serif;
+  font-family: var(--font-newsreader);
 }
 :lang(zh-Hans),
 :lang(zh-Hant),
@@ -182,7 +183,7 @@ main,
   align-items: center;
   gap: 9px;
   line-height: 1;
-  font-family: "Newsreader Variable", var(--serif);
+  font-family: var(--font-newsreader);
   font-size: 18px;
   letter-spacing: 0.005em;
 }
@@ -870,7 +871,7 @@ a.inline {
   transform: scale(1);
 }
 .sources a {
-  font-family: "Newsreader Variable", var(--serif);
+  font-family: var(--font-newsreader);
   font-size: 21px;
 }
 .sources .what {

@@ -7,8 +7,7 @@
  * hosted by public/site.js; the motion is site/scripts/motion.ts. The mark
  * is that stack seen flat: three leaves, the middle one drawn out to be read.
  */
-import "@fontsource-variable/newsreader/opsz.css";
-import "@fontsource-variable/newsreader/opsz-italic.css";
+import { Font } from "astro:assets";
 import "../styles/site.css";
 import { type Locale, locales, pathFor } from "../i18n/index.ts";
 import { fourReliances } from "../i18n/quotes.ts";
@@ -60,6 +59,7 @@ const sources = [
 <title>{t.title}</title>
 <meta name="description" content={t.description}>
 <meta name="color-scheme" content="light dark">
+<Font cssVariable="--font-newsreader" preload={[{ style: "normal" }]} />
 <link rel="canonical" href={new URL(pathFor(locale), site).href}>
 {Object.entries(locales).map(([key, m]) => (
   <link rel="alternate" hreflang={m.lang} href={new URL(pathFor(key as Locale), site).href}>

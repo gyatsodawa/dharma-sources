@@ -3,6 +3,8 @@
   <img alt="The four reliances in four vertical columns of Chinese: 依法不依人，依義不依語，依智不依識，依了義經不依不了義經。 Below them, the CBETA citation T 374, p. 401b28–29, and an English rendering: Rely on the teaching, not the person. On the meaning, not the words. On wisdom, not on ordinary knowing. On the sūtras of definitive meaning, not those that need interpreting." src="docs/images/hero-light.png">
 </picture>
 
+**English** · [简体中文](README.zh-CN.md)
+
 # Dharma Sources
 
 **Let the teaching be the teacher.** A free, open-source [MCP](https://modelcontextprotocol.io) server
@@ -126,6 +128,8 @@ unlisted licence is withheld, and the reader is sent to the archive. [docs/permi
 lists what is held back from each source and what permission would release it.
 
 More archives are on the way. To propose one, open an issue or a pull request.
+
+This is an independent project, not affiliated with or endorsed by any of these archives.
 
 ## Run it yourself
 

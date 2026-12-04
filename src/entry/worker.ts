@@ -7,7 +7,7 @@ import { createServer } from "../server.ts";
 interface Env {
   /** Per-client request limit, configured in wrangler.jsonc. */
   LIMITER: RateLimit;
-  /** public/: the 84000 data built by scripts/build-84000.ts. */
+  /** dist-site/: the landing page, and the 84000 data built by scripts/build-84000.ts. */
   ASSETS: Fetcher;
 }
 
@@ -39,13 +39,7 @@ const handler = createMcpHandler(() => createServer({ fetch: cachedFetch }));
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     assets ??= env.ASSETS;
-    const { pathname } = new URL(request.url);
-    if (pathname === "/") {
-      return new Response(
-        "dharma-sources: an MCP server for citing Buddhist texts verifiably.\nConnect an MCP client to /mcp. Source: https://github.com/gyatsodawa/dharma-sources\n",
-        { headers: { "content-type": "text/plain; charset=utf-8" } },
-      );
-    }
+    // "/", the other languages' pages and every file in dist-site/ are served as static assets before this Worker runs.
     const client = request.headers.get("cf-connecting-ip") ?? "unknown";
     const { success } = await env.LIMITER.limit({ key: client });
     if (!success) {

@@ -1,0 +1,341 @@
+---
+/**
+ * The landing page, in one language. It opens on the Buddha's last
+ * instruction, that the teaching itself would be the teacher, quoted from two
+ * archives exactly as this server returns it, and closes on the four
+ * reliances. The Hairline figure in Sources is public/hairline/pecha.js,
+ * hosted by public/site.js; the motion is site/scripts/motion.ts. The mark
+ * is that stack seen flat: three leaves, the middle one drawn out to be read.
+ */
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/newsreader/opsz-italic.css";
+import "../styles/site.css";
+import { type Locale, locales, pathFor } from "../i18n/index.ts";
+import { fourReliances } from "../i18n/quotes.ts";
+import Cite from "./Cite.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = locales[locale];
+const site = Astro.site ?? new URL("https://dharma-sources.gyatsodawa.com");
+const endpoint = "https://dharma-sources.gyatsodawa.com/mcp";
+const repo = "https://github.com/gyatsodawa/dharma-sources";
+const others = Object.keys(locales).filter((key) => key !== "en");
+/** The sentence a reader copies to their assistant: it points at llms.txt, which says how to connect and how to quote. */
+const guide = new URL("/llms.txt", site).href;
+const [before = "", after = ""] = t.ai.prompt.split("{url}");
+/** On a phone the address may break after "https://" and nowhere else. */
+const [scheme, rest] = guide.split("//");
+const [moreBefore = "", moreAfter = ""] = t.sources.more.split("{link}");
+const json = JSON.stringify({ mcpServers: { "dharma-sources": { url: endpoint } } }, null, 2);
+const { epigraph, parallel } = t.hero;
+/** Quotation marks hang in the margin for Latin text; Chinese is quoted as it stands. */
+const latin = (lang: string) => lang === "en";
+/** The four reliances as four columns, every character kept. */
+const reliances = fourReliances.text.match(/[^，。]+[，。]/g) ?? [fourReliances.text];
+
+const sources = [
+  { id: "84000", name: "84000", href: "https://84000.co", full: true, lic: "CC BY-NC-ND 3.0" },
+  { id: "sc", name: "SuttaCentral", href: "https://suttacentral.net", full: true, lic: "CC0" },
+  { id: "cbeta", name: "CBETA", href: "https://www.cbeta.org", full: true, lic: "CC BY-NC-SA 4.0" },
+  {
+    id: "lh",
+    name: "Lotsawa House",
+    href: "https://www.lotsawahouse.org",
+    full: true,
+    lic: "CC BY-NC 4.0",
+  },
+  { id: "bdrc", name: "BDRC", href: "https://www.bdrc.io", full: false, lic: "CC0" },
+] as const;
+---
+
+<!doctype html>
+<html lang={t.lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t.title}</title>
+<meta name="description" content={t.description}>
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href={new URL(pathFor(locale), site).href}>
+{Object.entries(locales).map(([key, m]) => (
+  <link rel="alternate" hreflang={m.lang} href={new URL(pathFor(key as Locale), site).href}>
+))}
+<link rel="alternate" hreflang="x-default" href={site.href}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script is:inline>
+  // Before the first paint: the theme the reader chose, and whether the page
+  // will move. Content waits hidden for the motion script, but never for long.
+  (() => {
+    const root = document.documentElement;
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+    } catch {}
+    if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      root.classList.add("motion");
+      setTimeout(() => {
+        if (!window.__motion) root.classList.remove("motion");
+      }, 2500);
+    }
+  })();
+</script>
+{locale === "en" && (
+  <script is:inline define:vars={{ others }}>
+    // At "/", go to the reader's language: the one they chose here before, or
+    // else the first one their browser asks for that this page is in.
+    try {
+      let want = localStorage.getItem("lang");
+      if (!want) {
+        for (const tag of navigator.languages ?? []) {
+          const l = tag.toLowerCase();
+          want = l.startsWith("en") ? "en"
+            : /^zh-(tw|hk|mo|hant)/.test(l) ? "zh-hant"
+            : l.startsWith("zh") ? "zh-hans"
+            : l.startsWith("ja") ? "ja"
+            : l.startsWith("ko") ? "ko"
+            : null;
+          if (want) break;
+        }
+      }
+      if (others.includes(want)) location.replace(`/${want}/${location.hash}`);
+    } catch {}
+  </script>
+)}
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand">
+    <a class="mark" href={pathFor(locale)} aria-label={t.header.home}><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="20" height="5" rx="1.6"/><rect class="drawn" x="9" y="13.5" width="21" height="5" rx="1.6"/><rect x="2" y="21" width="24" height="5" rx="1.6"/></svg><span>Dharma Sources</span></a>
+    <span class="badge">Open Source</span>
+  </div>
+  <div class="controls">
+    <nav aria-label={t.header.sections}>
+      <a href="#use">{t.header.use}</a>
+      <a href="#sources">{t.header.sources}</a>
+      <a href={repo}>GitHub</a>
+    </nav>
+    <details class="lang">
+      <summary aria-label={`${t.header.language}: ${t.label}`}>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c-2 2-2 10 0 12M8 2c2 2 2 10 0 12"/></svg>
+        <span>{t.label}</span>
+      </summary>
+      <ul>
+        {Object.entries(locales).map(([key, m]) => (
+          <li>
+            <a href={pathFor(key as Locale)} lang={m.lang} hreflang={m.lang} data-locale={key} aria-current={key === locale ? "page" : undefined}>{m.label}</a>
+          </li>
+        ))}
+      </ul>
+    </details>
+    <button type="button" class="theme" aria-label={t.header.dark} aria-pressed="false" data-theme-toggle>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="half" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-main">
+    <p class="kicker" data-hero="kicker">{t.hero.kicker}</p>
+    <blockquote class="epigraph" lang={epigraph.lang} cite={epigraph.href}>
+      <p data-hero="quote" class={latin(epigraph.lang) ? "hang" : undefined}>{latin(epigraph.lang) ? `“${epigraph.text}”` : epigraph.text}</p>
+      <div data-hero="cite"><Cite q={epigraph} check={t.check} /></div>
+    </blockquote>
+    <span class="rule" data-hero="rule" aria-hidden="true"></span>
+    <h1 data-hero="title">{t.hero.title}</h1>
+    <p class="lede" data-hero="lede">{t.hero.lede}</p>
+    <div class="handoff" data-hero="endpoint">
+      <p id="prompt">{before}<span class="url">{scheme}//<wbr><span class="host">{rest}</span></span>{after}</p>
+      <button type="button" class="copy" data-copy="prompt" data-done={t.copy.done} data-failed={t.copy.failed}>{t.ai.button}</button>
+    </div>
+  </div>
+  <aside class="margin" data-hero="margin">
+    <p class="margin-label">{t.hero.parallelLabel}</p>
+    <blockquote lang={parallel.lang} cite={parallel.href}>
+      <p class={latin(parallel.lang) ? "hang" : undefined}>{latin(parallel.lang) ? `“${parallel.text}”` : parallel.text}</p>
+      <Cite q={parallel} check={t.check} />
+    </blockquote>
+  </aside>
+</section>
+
+<section id="compare" class="part compare" aria-labelledby="compare-h">
+  <h2 id="compare-h" data-reveal>{t.compare.title}</h2>
+  <div class="part-body">
+    <p class="intro" data-reveal>{t.compare.intro}</p>
+    <div class="pairs">
+      <div class="pairs-head" aria-hidden="true" data-reveal>
+        <span>{t.compare.memory}</span>
+        <span>{t.compare.source}</span>
+      </div>
+      {t.compare.cases.map((c, i) => (
+        <article class="pair" data-pair>
+          <h3 class="pair-label"><span class="pair-n">{String(i + 1).padStart(2, "0")}</span>{c.label}</h3>
+          <div class="said" data-said>
+            <p class="visually-hidden">{t.compare.memory}</p>
+            <blockquote>
+              <p>{c.said}</p>
+              <footer>— {c.by}</footer>
+            </blockquote>
+            <p class="note">{c.note}</p>
+          </div>
+          <div class="sourced" data-sourced>
+            <p class="visually-hidden">{t.compare.source}</p>
+            {c.quote ? (
+              <blockquote lang={c.quote.lang} cite={c.quote.href}>
+                <p>{c.quote.text}</p>
+                <Cite q={c.quote} check={t.check} />
+              </blockquote>
+            ) : c.searched && (
+              <div class="searched">
+                <p><code class="call">search <span>{c.searched.query}</span></code></p>
+                <p class="result">{c.searched.result}</p>
+                <p class="says">{c.searched.says}</p>
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="part flow" aria-labelledby="flow-h">
+  <h2 id="flow-h" data-reveal>{t.flow.title}</h2>
+  <div class="thread">
+    <span class="thread-line" aria-hidden="true"></span>
+    <ol>
+      <li data-step>
+        <span class="node" aria-hidden="true"></span>
+        <h3>{t.flow.ask}</h3>
+        <p class="ask">{t.flow.question}</p>
+      </li>
+      <li data-step>
+        <span class="node" aria-hidden="true"></span>
+        <h3>{t.flow.fetch}</h3>
+        <p><code class="call">fetch <span>{t.flow.example.id}</span></code></p>
+        <p class="muted">{t.flow.unchanged}</p>
+      </li>
+      <li data-step>
+        <span class="node" aria-hidden="true"></span>
+        <h3>{t.flow.cite}</h3>
+        <blockquote lang={t.flow.example.lang} cite={t.flow.example.href}>
+          <p>{t.flow.example.text}</p>
+          <Cite q={t.flow.example} check={t.check} />
+        </blockquote>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="use" class="part" aria-labelledby="use-h">
+  <h2 id="use-h" data-reveal>{t.use.title}</h2>
+  <div class="part-body">
+    <p class="intro" data-reveal>{t.use.intro}</p>
+    <div class="rows" data-reveal>
+      <div class="row">
+        <h3>{t.use.ai}</h3>
+        <div class="handoff">
+          <p id="prompt-use">{before}<span class="url">{scheme}//<wbr><span class="host">{rest}</span></span>{after}</p>
+          <button type="button" class="copy" data-copy="prompt-use" data-done={t.copy.done} data-failed={t.copy.failed}>{t.ai.button}</button>
+        </div>
+      </div>
+      <div class="row">
+        <h3>Claude</h3>
+        <p>{t.use.claude}</p>
+      </div>
+      <div class="row">
+        <h3>Claude Code</h3>
+        <div class="code">
+          <pre><code id="cc">claude mcp add --transport http dharma-sources {endpoint}</code></pre>
+          <button type="button" class="copy" data-copy="cc" data-done={t.copy.done} data-failed={t.copy.failed}>{t.copy.label}</button>
+        </div>
+      </div>
+      <div class="row">
+        <h3>{t.use.others}</h3>
+        <div class="code">
+          <pre><code id="json">{json}</code></pre>
+          <button type="button" class="copy" data-copy="json" data-done={t.copy.done} data-failed={t.copy.failed}>{t.copy.label}</button>
+        </div>
+      </div>
+    </div>
+    <dl class="tools" data-reveal>
+      <div><dt><code>search</code></dt><dd>{t.use.tools.search}</dd></div>
+      <div><dt><code>fetch</code></dt><dd>{t.use.tools.fetch}</dd></div>
+      <div><dt><code>resolve_work</code></dt><dd>{t.use.tools.resolve}</dd></div>
+      <div><dt><code>list_sources</code></dt><dd>{t.use.tools.list}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="sources" class="part" aria-labelledby="sources-h">
+  <h2 id="sources-h" data-reveal>{t.sources.title}<span class="badge">{t.sources.badge}</span></h2>
+  <div class="part-body">
+    <p class="intro" data-reveal>{t.sources.intro}</p>
+    <div class="archive">
+      <figure class="figure" data-reveal>
+        <div id="stage" tabindex="-1" data-means={t.sources.means}></div>
+        <figcaption><span id="read" aria-live="polite" data-rest={t.sources.rest}>{t.sources.rest}</span></figcaption>
+      </figure>
+      <div class="source-list" data-reveal>
+      <ul class="sources">
+        {sources.map((s) => (
+          <li data-source={s.id}>
+            <a href={s.href}>{s.name}</a>
+            <span class="what">{t.sources.what[s.id]}</span>
+            <span class="meta">
+              <span class="access"><i class={s.full ? "full" : "link"} aria-hidden="true"></i>{s.full ? t.sources.passages : t.sources.records}</span>
+              <span class="lic">{s.lic}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p class="more">{moreBefore}<a class="inline" href={`${repo}#sources`}>{t.sources.moreLink}</a>{moreAfter}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="notes" class="part" aria-labelledby="notes-h">
+  <h2 id="notes-h" data-reveal>{t.notes.title}</h2>
+  <ul class="notes part-body" data-reveal>
+    {t.notes.items.map((item) => <li>{item}</li>)}
+  </ul>
+</section>
+
+<section class="coda" aria-labelledby="coda-h">
+  <p id="coda-h" class="kicker" data-reveal>{t.coda.label}</p>
+  <blockquote class="reliances" lang={fourReliances.lang} cite={fourReliances.href}>
+    <p>{reliances.map((line) => <span data-column>{line}</span>)}</p>
+    <div data-reveal><Cite q={fourReliances} check={t.check} /></div>
+  </blockquote>
+  {t.coda.rendering && (
+    <div class="rendering" data-reveal>
+      <p>{t.coda.rendering}</p>
+      <p class="muted">{t.coda.renderingNote}</p>
+    </div>
+  )}
+</section>
+
+</main>
+
+<footer class="foot">
+  <a href={repo}>{t.foot.source}</a>
+  <a href={`${repo}/issues`}>{t.foot.issues}</a>
+  <a href="mailto:hi@gyatsodawa.com">hi@gyatsodawa.com</a>
+  <span>{t.foot.licence}</span>
+</footer>
+
+<script is:inline src="/hairline/kernel.js"></script>
+<script is:inline src="/site.js"></script>
+<script is:inline src="/hairline/pecha.js"></script>
+<script>
+  import "../scripts/motion.ts";
+</script>
+</body>
+</html>

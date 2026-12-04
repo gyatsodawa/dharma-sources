@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from "astro";
+import Home from "../../components/Home.astro";
+import { type Locale, locales } from "../../i18n/index.ts";
+
+export const getStaticPaths = (() =>
+  Object.keys(locales)
+    .filter((locale) => locale !== "en")
+    .map((locale) => ({ params: { locale } }))) satisfies GetStaticPaths;
+
+const locale = Astro.params.locale as Locale;
+---
+
+<Home locale={locale} />

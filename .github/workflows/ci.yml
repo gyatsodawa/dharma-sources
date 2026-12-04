@@ -27,6 +27,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm build
+      - run: pnpm site:build
 
   # Deploys main to https://dharma-sources.gyatsodawa.com once the checks pass.
   deploy:
@@ -57,6 +58,9 @@ jobs:
           key: data-84000-${{ hashFiles('scripts/build-84000.ts') }}
       - name: Build the 84000 data
         run: test -f public/data/84000/toh21/index.json || pnpm data:84000
+      # The landing page, with public/ (and so the 84000 data) copied beside it.
+      - name: Build the site
+        run: pnpm site:build
       # Upload and release a version rather than `wrangler deploy`: the token
       # can edit this Worker only, and leaves its custom domain untouched.
       # The domain itself is set up once with an account-level login.

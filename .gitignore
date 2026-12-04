@@ -1,5 +1,7 @@
 node_modules/
 dist/
+dist-site/
+.astro/
 .env
 .env.*
 .dev.vars
@@ -8,4 +10,4 @@ dist/
 *.log
 coverage/
 # Built by pnpm data:84000
-public/
+public/data/

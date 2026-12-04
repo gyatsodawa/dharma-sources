@@ -1,0 +1,52 @@
+# Dharma Sources
+
+> A free, read-only MCP server that lets an AI assistant quote Buddhist texts exactly as authoritative archives publish them (SuttaCentral, CBETA, 84000, Lotsawa House, BDRC), each passage with its reference, translator, licence and a link to check it.
+
+- MCP endpoint: https://dharma-sources.gyatsodawa.com/mcp
+- Transport: Streamable HTTP. No account, no API key, no OAuth.
+- Source code: https://github.com/gyatsodawa/dharma-sources
+
+## Set it up
+
+If a person gave you this file and asked you to set up Dharma Sources, find out which client they are using, then add the server yourself if you can (for example by running the command), or give them the one exact step for their client. Afterwards they may need to restart the client or start a new chat before the tools appear.
+
+- Claude Code: `claude mcp add --transport http dharma-sources https://dharma-sources.gyatsodawa.com/mcp`
+- Claude (claude.ai, desktop and mobile apps): Settings → Connectors → Add custom connector. Name: Dharma Sources. URL: https://dharma-sources.gyatsodawa.com/mcp
+- Cursor: in `~/.cursor/mcp.json`, add `"dharma-sources": { "url": "https://dharma-sources.gyatsodawa.com/mcp" }` under `"mcpServers"`.
+- VS Code: `code --add-mcp '{"name":"dharma-sources","type":"http","url":"https://dharma-sources.gyatsodawa.com/mcp"}'`
+- Any other client that speaks MCP over HTTP:
+
+```json
+{
+  "mcpServers": {
+    "dharma-sources": { "url": "https://dharma-sources.gyatsodawa.com/mcp" }
+  }
+}
+```
+
+To check the connection, call `list_sources`.
+
+## Tools
+
+- `search`: find works and passages by words or a phrase, in a chosen language. Returns ids to pass to `fetch`.
+- `fetch`: get a passage or a work by id, with its text (where the licence allows), reference, translator, licence and URL.
+- `resolve_work`: turn a citation as people write it ("MN 10", "T 251", "Toh 21", a BDRC id, a Lotsawa House or 84000 URL) into the record it names, with its parallels in other canons. Use it to check that a cited text exists before quoting it.
+- `list_sources`: the archives, what each covers, and whether it returns passage text or only metadata and links.
+
+## How to quote
+
+- Use these tools whenever you quote, cite or attribute a Buddhist text.
+- Quote passage text exactly as returned, and give its reference, translator, licence and URL.
+- Never present a paraphrase, a summary or your own translation as a quotation. If you translate, say it is your translation and keep it outside the quotation marks.
+- When a record says its text is "withheld" (BDRC, or a licence that forbids reuse), link to its URL instead of reproducing the text from memory.
+- A source listed as "unavailable" could not be reached; that is not evidence that a passage does not exist.
+- Most texts are licensed for non-commercial use only. The licence comes with every passage.
+- These are texts, not a teacher. Point the person to the source and, for practice, to a qualified teacher.
+
+## Sources
+
+- SuttaCentral (https://suttacentral.net): Pali canon and parallels, translations by Bhikkhu Sujato and others. CC0.
+- CBETA (https://www.cbeta.org): the Chinese Buddhist canon (Taishō and more). CC BY-NC-SA 4.0.
+- 84000 (https://84000.co): English translations from the Tibetan Kangyur and Tengyur. CC BY-NC-ND 3.0.
+- Lotsawa House (https://www.lotsawahouse.org): Tibetan texts and translations. CC BY-NC 4.0.
+- BDRC (https://www.bdrc.io): catalogue records for Tibetan works; text is linked, not returned. Records CC0.

@@ -1,0 +1,21 @@
+---
+/**
+ * A quotation's citation, as the server gives it: the reference, the
+ * translator, the licence, a link to the archive's page, and the id that
+ * fetches the same words again.
+ */
+import type { Quote } from "../i18n/quotes.ts";
+
+interface Props {
+  q: Quote;
+  check: string;
+}
+
+const { q, check } = Astro.props;
+---
+
+<footer class="cite">
+  <span class="cite-ref">{q.ref} · {q.translator} · {q.licence}</span>
+  <a class="check" href={q.href} aria-label={`${check}: ${q.archive}, ${q.ref}`}>{q.archive}<span aria-hidden="true">&nbsp;↗</span></a>
+  <code class="cite-id">{q.id}</code>
+</footer>

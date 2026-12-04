@@ -6,7 +6,8 @@
       "**",
       "!test/fixtures",
       "!src/adapters/*/catalog.json",
-      "!worker-configuration.d.ts"
+      "!worker-configuration.d.ts",
+      "!public/hairline"
     ]
   },
   "formatter": { "indentStyle": "space", "lineWidth": 100 },

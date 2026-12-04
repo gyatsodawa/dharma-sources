@@ -11,6 +11,7 @@
 
 [![CI](https://github.com/gyatsodawa/dharma-sources/actions/workflows/ci.yml/badge.svg)](https://github.com/gyatsodawa/dharma-sources/actions/workflows/ci.yml)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
+[![Glama](https://glama.ai/mcp/servers/gyatsodawa/dharma-sources/badges/score.svg)](https://glama.ai/mcp/servers/gyatsodawa/dharma-sources)
 
 ```text
 https://dharma-sources.gyatsodawa.com/mcp
@@ -68,6 +69,8 @@ AI 记不清原文时，常会凭印象拼出一句像模像样的话，说得�
 ```
 
 接好之后，让 AI 调用一次 `list_sources` 就能确认连接是否正常。公共服务对每个客户端限制为每分钟 60 次请求。
+
+本服务器已收录在[官方 MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.gyatsodawa/dharma-sources)（名称 `io.github.gyatsodawa/dharma-sources`）和 [Glama](https://glama.ai/mcp/servers/gyatsodawa/dharma-sources)，在 Glama 上可以浏览这些工具，并直接在浏览器里试用。
 
 ## 工具
 

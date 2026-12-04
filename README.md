@@ -13,6 +13,7 @@ its reference, translator, licence and a link to check it.
 
 [![CI](https://github.com/gyatsodawa/dharma-sources/actions/workflows/ci.yml/badge.svg)](https://github.com/gyatsodawa/dharma-sources/actions/workflows/ci.yml)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
+[![Glama](https://glama.ai/mcp/servers/gyatsodawa/dharma-sources/badges/score.svg)](https://glama.ai/mcp/servers/gyatsodawa/dharma-sources)
 
 ```text
 https://dharma-sources.gyatsodawa.com/mcp
@@ -82,6 +83,10 @@ Read https://dharma-sources.gyatsodawa.com/llms.txt and set up Dharma Sources fo
 
 To check the connection, ask the assistant to call `list_sources`. The public endpoint allows 60 requests a minute
 per client.
+
+It is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.gyatsodawa/dharma-sources)
+as `io.github.gyatsodawa/dharma-sources`, and on [Glama](https://glama.ai/mcp/servers/gyatsodawa/dharma-sources),
+where you can browse the tools and try them in the browser.
 
 ## Tools
 

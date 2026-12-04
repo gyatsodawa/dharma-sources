@@ -1,5 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
+import { EightyFourThousandAdapter } from "./adapters/84000/adapter.ts";
 import { BdrcAdapter } from "./adapters/bdrc/adapter.ts";
 import { CbetaAdapter } from "./adapters/cbeta/adapter.ts";
 import { LotsawaHouseAdapter } from "./adapters/lotsawahouse/adapter.ts";
@@ -40,6 +41,8 @@ export interface CreateServerOptions {
   /** Replace the default adapters, for tests or a self-hosted subset. */
   adapters?: readonly SourceAdapter[];
   fetch?: FetchLike;
+  /** Where the 84000 adapter reads its published JSON; defaults to this server's public copy. */
+  data84000Url?: string;
 }
 
 export function createRegistry(options: CreateServerOptions = {}): SourceRegistry {
@@ -48,6 +51,10 @@ export function createRegistry(options: CreateServerOptions = {}): SourceRegistr
     options.adapters ?? [
       new SuttaCentralAdapter(shared),
       new CbetaAdapter(shared),
+      new EightyFourThousandAdapter({
+        ...shared,
+        ...(options.data84000Url ? { dataUrl: options.data84000Url } : {}),
+      }),
       new LotsawaHouseAdapter(shared),
       new BdrcAdapter(shared),
     ],
@@ -93,7 +100,7 @@ export function createServer(options: CreateServerOptions = {}): McpServer {
     {
       title: "Fetch a source record",
       description:
-        'Fetch one record by id: a work ("sc:mn10"), an edition ("sc:mn10/en/sujato", "lh:words-of-the-buddha/heart-sutra") or a passage ("sc:mn10/en/sujato:1.1-1.6", "lh:words-of-the-buddha/heart-sutra:3-5"), or a catalogue record ("bdrc:P252"). Returns the text with segment or paragraph references when the licence allows, and always the citation and canonical URL. Long texts are paged; follow `metadata.nextId`. `metadata.related` lists records to fetch next, such as the author\'s BDRC entry.',
+        'Fetch one record by id: a work ("sc:mn10"), an edition ("sc:mn10/en/sujato", "lh:words-of-the-buddha/heart-sutra") or a passage ("sc:mn10/en/sujato:1.1-1.6", "lh:words-of-the-buddha/heart-sutra:3-5", "cbeta:T08n0251_p0848c07-p0848c10", "84000:toh21:1.3-1.7"), or a catalogue record ("bdrc:P252"). Returns the text with segment or paragraph references when the licence allows, and always the citation and canonical URL. Long texts are paged; follow `metadata.nextId`. `metadata.related` lists records to fetch next, such as the author\'s BDRC entry.',
       inputSchema: z.object({
         id: z.string().min(1).describe("Record id from `search` or `resolve_work`"),
       }),
@@ -111,7 +118,7 @@ export function createServer(options: CreateServerOptions = {}): McpServer {
     {
       title: "Resolve a citation to a work",
       description:
-        'Turn a citation as people write it ("MN 10", "SN 47.18", "Dhp 1"), a BDRC id ("bdr:P252") or a Lotsawa House URL into the record it names, with its editions and its parallels in other canons. Use this to check that a cited text exists before quoting it.',
+        'Turn a citation as people write it ("MN 10", "SN 47.18", "Dhp 1"), a Taishō number ("T 251"), a Tohoku number ("Toh 21"), a BDRC id ("bdr:P252") or a Lotsawa House or 84000 URL into the record it names, with its editions and its parallels in other canons. Use this to check that a cited text exists before quoting it.',
       inputSchema: z.object({
         reference: z.string().min(1).describe('Citation or catalogue number, for example "MN 10"'),
       }),

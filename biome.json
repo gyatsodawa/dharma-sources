@@ -1,7 +1,14 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
-  "files": { "includes": ["**", "!test/fixtures", "!worker-configuration.d.ts"] },
+  "files": {
+    "includes": [
+      "**",
+      "!test/fixtures",
+      "!src/adapters/*/catalog.json",
+      "!worker-configuration.d.ts"
+    ]
+  },
   "formatter": { "indentStyle": "space", "lineWidth": 100 },
   "linter": {
     "rules": { "preset": "none" },

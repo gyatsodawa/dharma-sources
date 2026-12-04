@@ -6,6 +6,12 @@ why, and what to ask the source for. Update it when an answer comes back.
 
 Requests are sent from hi@gyatsodawa.com on behalf of the project.
 
+| Source         | Sent       | To                    | Answer  |
+| -------------- | ---------- | --------------------- | ------- |
+| BDRC           | 2026-12-02 | inquiry@tbrc.org      | waiting |
+| Lotsawa House  | 2026-12-02 | info@lotsawahouse.org | waiting |
+| CBETA (notice) | 2026-12-02 | winxd@dila.edu.tw     | waiting |
+
 ## Lotsawa House (`lh`)
 
 **Served now.** Translations credited "Translated by …", under the site's
@@ -16,7 +22,7 @@ carries translator, version and URL. Catalogue metadata (CC0) for search.
 "Reproduced with permission" (for example "© Rigpa Translations, 2009.
 Reproduced with permission."). The site-wide licence may not extend to these.
 
-**Ask.** Lotsawa House, info@lotsawahouse.org (director: Adam Pearcey).
+**Ask.** Lotsawa House, info@lotsawahouse.org (director: Adam Pearcey). Sent 2026-12-02.
 
 1. Does CC BY-NC cover the "reproduced with permission" texts too, or should we
    ask each holder (Rigpa Translations and others) directly?
@@ -47,7 +53,7 @@ and Tibetan edition.
   this should be confirmed with BDRC. If they object, switch `bdrc` off in
   `src/server.ts` until there is an agreement.
 
-**Ask.** BDRC (Boston; contact address to confirm on bdrc.io before sending).
+**Ask.** BDRC, inquiry@tbrc.org (the address on BDRC's GitHub organisation; bdrc.io lists no email). Sent 2026-12-02.
 
 1. May an open-source, non-commercial server read single records from
    purl.bdrc.io on demand (identified User-Agent, one request a second at most,
@@ -75,8 +81,20 @@ work during a transition period whose end date is not yet announced. When it is,
 register for a key (cbdata.dila.edu.tw, "登入取得 API key"), store it as a Worker
 secret and send it with each request.
 
-## Not yet connected
+## 84000 (`84000`)
 
-- **84000** (Kangyur and Tengyur in English). Each translation states CC BY-NC-ND
-  3.0, which allows unchanged quotation with attribution, so no request is needed
-  to quote. The TEI files are public at github.com/84000/data-tei.
+**Served now.** Every translation 84000 has published, passage by passage as
+84000 numbers them (1.1, 1.2, p.1, c.1), with Degé folio markers, translator,
+version, Tohoku number and URL. Each translation states CC BY-NC-ND 3.0, which
+allows copying for non-commercial use with full attribution and no changes, so
+no request is needed. Passages are quoted word for word; 84000's notes are left
+out, not altered.
+
+The text comes from 84000's TEI files at github.com/84000/data-tei, pinned to
+one commit in `scripts/build-84000.ts`. CI turns them into JSON, one file per
+chapter, which the Worker serves as static assets; 84000's own servers are never
+called. To take a newer release, change `DATA_TEI_COMMIT` and run
+`pnpm data:84000`.
+
+**Held back.** Nothing. Texts 84000 has not yet translated are listed by title
+and Degé location only.

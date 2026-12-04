@@ -48,6 +48,15 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # The 84000 translations, served as static assets. The build script pins
+      # the data-tei commit, so its hash identifies the data.
+      - name: Restore the 84000 data
+        uses: actions/cache@v6
+        with:
+          path: public/data/84000
+          key: data-84000-${{ hashFiles('scripts/build-84000.ts') }}
+      - name: Build the 84000 data
+        run: test -f public/data/84000/toh21/index.json || pnpm data:84000
       # Upload and release a version rather than `wrangler deploy`: the token
       # can edit this Worker only, and leaves its custom domain untouched.
       # The domain itself is set up once with an account-level login.

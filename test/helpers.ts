@@ -33,6 +33,7 @@ export const ROUTES: Record<string, string> = {
     "search/all_in_one?q=%E8%89%B2%E5%8D%B3%E6%98%AF%E7%A9%BA&rows=3&around=12&fields=work%2Cjuan%2Ctitle%2Cbyline%2Ccanon%2Ckwics":
       "search-sekisoku.json",
   }),
+  ...data84000(["toh21/index", "toh21/1", "toh21/c", "toh1-3/index", "toh1-3/p", "toh1-3/1"]),
   "purl.bdrc.io/resource/P252.json": fixture("bdrc-P252.json"),
   "purl.bdrc.io/resource/WA0RK0529.json": fixture("bdrc-WA0RK0529.json"),
 };
@@ -43,6 +44,16 @@ function cbeta(routes: Record<string, string>): Record<string, string> {
     Object.entries(routes).map(([path, file]) => [
       `cbdata.dila.edu.tw/stable/${path}`,
       fixture(`cbeta/${file}`),
+    ]),
+  );
+}
+
+/** This server's own 84000 data, as the Worker publishes it. */
+function data84000(files: string[]): Record<string, string> {
+  return Object.fromEntries(
+    files.map((f) => [
+      `dharma-sources.gyatsodawa.com/data/84000/${f}.json`,
+      fixture(`84000/${f.replace("/", "-")}.json`),
     ]),
   );
 }

@@ -6,6 +6,9 @@
   "compatibility_flags": ["nodejs_compat"],
   "upload_source_maps": true,
   "observability": { "enabled": true },
+  // The 84000 translations as JSON, built by `pnpm data:84000` (CI builds them
+  // before each deploy). Requests for these files never reach the Worker.
+  "assets": { "directory": "./public", "binding": "ASSETS" },
   // One public address only.
   "routes": [{ "pattern": "dharma-sources.gyatsodawa.com", "custom_domain": true }],
   "workers_dev": false,

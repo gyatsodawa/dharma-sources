@@ -34,6 +34,7 @@
     "eval:model": "pnpm build && promptfoo eval -c evals/model.promptfooconfig.js",
     "inspect": "pnpm build && mcp-inspector --cli node dist/cli.mjs stdio",
     "catalog:lotsawa": "node scripts/build-lotsawa-catalog.ts",
+    "data:84000": "node --experimental-transform-types scripts/build-84000.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test"
   },
   "dependencies": {
@@ -49,6 +50,7 @@
     "@modelcontextprotocol/inspector": "^2.17.0",
     "@openai/codex-sdk": "~0.169.1",
     "@types/node": "^24.19.4",
+    "@xmldom/xmldom": "0.9.12",
     "promptfoo": "^0.126.0",
     "tsdown": "^0.23.8",
     "typescript": "^7.0.2",

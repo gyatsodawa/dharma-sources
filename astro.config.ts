@@ -1,3 +1,4 @@
+import sitemap from "@astrojs/sitemap";
 import type { AstroUserConfig } from "astro";
 import { defineConfig, fontProviders } from "astro/config";
 
@@ -27,6 +28,15 @@ const config: AstroUserConfig<never, never, [ReturnType<typeof fontProviders.loc
       locales: ["en", "zh-hans", "zh-hant", "ja", "ko"],
       routing: { prefixDefaultLocale: false },
     },
+    // sitemap-index.xml, with each page's other languages as hreflang links
+    integrations: [
+      sitemap({
+        i18n: {
+          defaultLocale: "en",
+          locales: { en: "en", "zh-hans": "zh-Hans", "zh-hant": "zh-Hant", ja: "ja", ko: "ko" },
+        },
+      }),
+    ],
     // Newsreader, served from the site with a fallback whose metrics are adjusted
     // to match it, so nothing moves when the font arrives; the Latin faces are
     // preloaded (see Home.astro).

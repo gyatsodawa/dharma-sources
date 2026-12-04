@@ -37,6 +37,7 @@
     "inspect": "pnpm build && mcp-inspector --cli node dist/cli.mjs stdio",
     "catalog:lotsawa": "node scripts/build-lotsawa-catalog.ts",
     "data:84000": "node --experimental-transform-types scripts/build-84000.ts",
+    "images": "node scripts/build-images.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test"
   },
   "dependencies": {
@@ -46,6 +47,7 @@
   },
   "devDependencies": {
     "@anthropic-ai/claude-agent-sdk": "^0.3.334",
+    "@astrojs/sitemap": "^3.7.7",
     "@biomejs/biome": "^2.6.9",
     "@cloudflare/workers-types": "^5.20261129.1",
     "@fontsource-variable/newsreader": "^5.3.0",
@@ -56,6 +58,7 @@
     "@xmldom/xmldom": "0.9.12",
     "astro": "7.4.14",
     "gsap": "3.15.1",
+    "playwright-core": "^1.65.2",
     "promptfoo": "^0.126.0",
     "tsdown": "^0.23.8",
     "typescript": "^7.0.2",

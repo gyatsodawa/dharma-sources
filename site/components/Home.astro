@@ -23,6 +23,40 @@ const site = Astro.site ?? new URL("https://dharma-sources.gyatsodawa.com");
 const endpoint = "https://dharma-sources.gyatsodawa.com/mcp";
 const repo = "https://github.com/gyatsodawa/dharma-sources";
 const others = Object.keys(locales).filter((key) => key !== "en");
+const pageUrl = new URL(pathFor(locale), site).href;
+/** The share card for this language, made by scripts/build-images.ts. */
+const ogImage = new URL(`/og/${locale}.png`, site).href;
+const ogLocale: Record<Locale, string> = {
+  en: "en_US",
+  "zh-hans": "zh_CN",
+  "zh-hant": "zh_TW",
+  ja: "ja_JP",
+  ko: "ko_KR",
+};
+const jsonLd = JSON.stringify([
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Dharma Sources",
+    url: site.href,
+    inLanguage: t.lang,
+    description: t.description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Dharma Sources",
+    url: pageUrl,
+    description: t.description,
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Any",
+    license: "https://www.apache.org/licenses/LICENSE-2.0",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    sameAs: [repo],
+    image: new URL("/icon-512.png", site).href,
+  },
+]).replaceAll("<", "\\u003c");
 /** The sentence a reader copies to their assistant: it points at llms.txt, which says how to connect and how to quote. */
 const guide = new URL("/llms.txt", site).href;
 const [before = "", after = ""] = t.ai.prompt.split("{url}");
@@ -66,6 +100,25 @@ const sources = [
 ))}
 <link rel="alternate" hreflang="x-default" href={site.href}>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10100f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dharma Sources">
+<meta property="og:title" content={t.title}>
+<meta property="og:description" content={t.description}>
+<meta property="og:url" content={pageUrl}>
+<meta property="og:locale" content={ogLocale[locale]}>
+{Object.keys(locales).filter((key) => key !== locale).map((key) => (
+  <meta property="og:locale:alternate" content={ogLocale[key as Locale]}>
+))}
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={`${t.hero.title} ${t.hero.lede}`}>
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" set:html={jsonLd} />
 <script is:inline>
   // Before the first paint: the theme the reader chose, and whether the page
   // will move. Content waits hidden for the motion script, but never for long.

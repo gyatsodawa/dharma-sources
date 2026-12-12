@@ -8,6 +8,7 @@ const zhHans: Messages = {
   description:
     "一个只读的 MCP 服务器：从权威佛典文献库中找到段落，逐字返回，并附上出处、译者、许可和链接。",
   header: {
+    open: "开源",
     home: "Dharma Sources 首页",
     sections: "页面导航",
     use: "使用",
@@ -29,7 +30,7 @@ const zhHans: Messages = {
   compare: {
     title: "为什么需要",
     intro:
-      "AI 记不清原文时，常会凭印象拼出一句像模像样的话，说得和真的一样笃定，这就是所谓的“幻觉”。佛法讲究的恰恰相反：言必有据，字字可查，因为一字之差，意思就可能变了。Dharma Sources 让 AI 先去查原典，原样引用，并注明出处。下面是三个常见例子：左边是凭记忆的回答，右边是查过原典的结果。",
+      "AI 记不清原文时，常会凭印象拼出一句像模像样的话。一字之差，意思就可能变了。Dharma Sources 让 AI 先去查原典，原样引用，并注明出处。",
     memory: "凭记忆",
     source: "接入 Dharma Sources 后",
     cases: [
@@ -85,11 +86,9 @@ const zhHans: Messages = {
   sources: {
     badge: "积极更新中",
     title: "来源",
-    intro: "五个文献库，各按其许可引用。指向一函经书，或一个名字。",
+    intro: "五个文献库，各按其许可引用。",
     more: "更多文献库正在陆续接入，欢迎{link}。",
     moreLink: "在 GitHub 提交 PR 添加新来源",
-    rest: "五个文献库",
-    means: "五函经书叠放在矮几上，每函标着一个来源：指针所在高度的那一函会抽出来。",
     passages: "原文段落",
     records: "记录和链接",
     what: {
@@ -115,6 +114,7 @@ const zhHans: Messages = {
     renderingNote: "",
   },
   foot: {
+    art: "米友仁《云山图》局部，1130 年 · 克利夫兰艺术博物馆",
     source: "GitHub 上的源代码",
     issues: "报告问题",
     licence: "代码采用 Apache-2.0 许可",

@@ -1,0 +1,73 @@
+---
+/** Printer's ornaments for the shelf. Decorative, not facsimiles or archive marks. */
+interface Props {
+  kind: "84000" | "sc" | "cbeta" | "lh" | "bdrc";
+}
+const { kind } = Astro.props;
+---
+<svg class="binding" viewBox="0 0 164 88" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  {kind === "84000" && (
+    <g transform="rotate(-5 82 44)">
+      <path fill="var(--well)" d="m9 45 26-17 119 6v24l-25 16L9 68Z"/>
+      <path d="m9 45 120 6 25-17m-25 17v23M9 49l120 6 25-17M9 64l120 6 25-17M9 65l120 6 25-17"/>
+      {[0,2,4,6,8,10].map(y => <path stroke-width=".55" transform={`translate(0 ${y})`} d="m10 51 118 6 25-17"/>)}
+      <path d="m17 43 19-12 109 5-17 12Zm9-2 12-8 97 5-10 8Z"/>
+      {[0,75].map(x => <path transform={`translate(${x} 0)`} stroke="var(--accent)" fill="var(--accent)" d="m29 46 26-17 4 .2-26 17v22.5l-4-.2Z"/>)}
+      <path d="m51 53 36 2v12l-36-2Z" fill="var(--paper)"/>
+      <path d="m55 57 28 1.5m-25 2.7 22 1.2" stroke-width=".75"/>
+    </g>
+  )}
+  {kind === "sc" && (
+    <g transform="rotate(-10 82 47)">
+      {[7,4,1,-2,-5,-8].map((y,i) => (
+        <path d={`M${13+i%3} 42 31 32l121 12v3l-17 10L13 45Z`} transform={`translate(${i%3*2} ${y})`} fill="var(--paper)"/>
+      ))}
+      <path d="m17 34 119 12 17-10m-17 10v2M35 28l93 9M31 30l92 9m-98-7 96 9" stroke-width=".6"/>
+      {[0,73].map(x => (
+        <g transform={`translate(${x} ${x/10})`} stroke="var(--accent)">
+          <ellipse cx="46" cy="31" rx="2" ry="1"/>
+          <path d="M46 31Q37 9 34 35q-1 9 1 21M46 31q-8-20-10 5v19M46 31Q51 22 46 14Q39 9 46 31Q67 12 58 9Q52 8 46 31M46 31Q52 23 60 23"/>
+        </g>
+      ))}
+    </g>
+  )}
+  {kind === "cbeta" && (
+    <g transform="rotate(-12 82 47)">
+      <path d="M22 60Q50 46 79 49l60 9V33L80 21Q49 18 22 30Z" fill="var(--well)"/>
+      <path d="M22 30Q44 19 76 22L84 50Q56 46 22 60" fill="var(--paper)"/>
+      {Array.from({length: 11}, (_,i) => <path stroke-width=".65" d={`M${32+i*4} ${31-i*.7}l4 19`}/>)}
+      <path d="M82 21Q71 21 80 49M135 33 82 23M135 54 82 46M135 52 81 44"/>
+      <path d="m86 27 46 9v11l-46-8Z" stroke="var(--accent)"/>
+      {[0,1,2,3,4].map(i => <path stroke-width=".6" d={`M89 ${29+i*2}l39 7`}/>)}
+      <ellipse cx="139" cy="46" rx="7" ry="13" fill="var(--paper)"/>
+      <ellipse cx="139" cy="46" rx="5" ry="11"/>
+      <path d="M139 43h10a2 3 0 0 1 0 6h-10a2 3 0 0 1 0-6ZM22 30a6 15 0 0 0 0 30M22 30a6 15 0 0 1 0 30" fill="var(--well)"/>
+      <path d="M21 42H10v6h11a2 3 0 0 0 0-6Z" fill="var(--paper)"/>
+      <ellipse cx="10" cy="45" rx="1.5" ry="3"/>
+    </g>
+  )}
+  {kind === "lh" && (
+    <g transform="rotate(5 82 42)">
+      <path d="m18 39 23-19 106 2v33l-22 18-107-3Z" fill="var(--well)"/>
+      <path d="m18 39 107 2 22-19m-22 19v32M18 39l19 16-19 15m107-29-20 13 20 19M37 55l68-1m20-13 12 7-12 25m12-25 10 7m-10-7 10-26"/>
+      <path d="m21 40 17 12 61 1m-76 16 17-12 51-1m33 15-15-16 15-12m3 0 8 6-7 16M27 37l91 1 17-14" stroke-width=".65"/>
+      <path d="m68 40 22-19h8L76 40v31l-8-.3Z" fill="var(--accent)" stroke="var(--accent)"/>
+      <path d="m77 27 26 .5-8 6-26-.5Z" fill="var(--paper)"/>
+      <path d="m78 30 18 .5m-20 1 18 .5" stroke-width=".65"/>
+    </g>
+  )}
+  {kind === "bdrc" && (
+    <g>
+      {[0,1,2].map(i => (
+        <g transform={`translate(${[3,-5,0][i]} ${-i*15}) rotate(${[3,-1,2][i]} 80 61)`}>
+          <path d="M29 59 61 41h79v16l-32 18H29q-11-8 0-16Z" fill="var(--well)"/>
+          <path d="M29 59h79l32-18m-32 18v16m31-32-29 17v12l29-16Z" fill="var(--paper)"/>
+          {[0,2,4,6].map(y => <path d={`M111 ${62+y}l28-16`} stroke-width=".55"/>)}
+          <path d="M34 59v16m3-16v16m60-16v16m3-16v16m-59-3h52V62H41Z"/>
+          <path d="M48 66h39m-37 2h27" stroke-width=".6"/>
+          <path d="m57 52 12-7h49l-12 7Z" stroke="var(--accent)"/>
+        </g>
+      ))}
+    </g>
+  )}
+</svg>

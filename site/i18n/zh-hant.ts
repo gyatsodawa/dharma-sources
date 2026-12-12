@@ -8,6 +8,7 @@ const zhHant: Messages = {
   description:
     "一個唯讀的 MCP 伺服器：從權威佛典文獻庫中找到段落，逐字傳回，並附上出處、譯者、授權與連結。",
   header: {
+    open: "開源",
     home: "Dharma Sources 首頁",
     sections: "頁面導覽",
     use: "使用",
@@ -29,7 +30,7 @@ const zhHant: Messages = {
   compare: {
     title: "為什麼需要",
     intro:
-      "AI 記不清原文時，常會憑印象拼出一句像模像樣的話，說得和真的一樣篤定，這就是所謂的「幻覺」。佛法講究的恰恰相反：言必有據，字字可查，因為一字之差，意思就可能變了。Dharma Sources 讓 AI 先去查原典，原樣引用，並註明出處。下面是三個常見例子：左邊是憑記憶的回答，右邊是查過原典的結果。",
+      "AI 記不清原文時，常會憑印象拼出一句像模像樣的話。一字之差，意思就可能變了。Dharma Sources 讓 AI 先去查原典，原樣引用，並註明出處。",
     memory: "憑記憶",
     source: "接入 Dharma Sources 後",
     cases: [
@@ -85,11 +86,9 @@ const zhHant: Messages = {
   sources: {
     badge: "積極更新中",
     title: "來源",
-    intro: "五個文獻庫，各依其授權引用。指向一函經書，或一個名字。",
+    intro: "五個文獻庫，各依其授權引用。",
     more: "更多文獻庫正在陸續接入，歡迎{link}。",
     moreLink: "在 GitHub 提交 PR 新增來源",
-    rest: "五個文獻庫",
-    means: "五函經書疊放在矮几上，每函標著一個來源：游標所在高度的那一函會抽出來。",
     passages: "原文段落",
     records: "記錄與連結",
     what: {
@@ -115,6 +114,7 @@ const zhHant: Messages = {
     renderingNote: "",
   },
   foot: {
+    art: "米友仁《雲山圖》局部，1130 年 · 克里夫蘭藝術博物館",
     source: "GitHub 上的原始碼",
     issues: "回報問題",
     licence: "程式碼採用 Apache-2.0 授權",

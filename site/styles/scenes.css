@@ -1,0 +1,148 @@
+.progress,
+.folio span {
+  display: none;
+}
+
+/* One sticky viewport. Only the document scrolls. */
+@media screen {
+  .scenes {
+    height: var(--length);
+    overflow-anchor: none;
+  }
+  .scenes .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: clip;
+  }
+  .scenes .bar {
+    position: relative;
+    z-index: 2;
+  }
+  .scenes .progress {
+    display: block;
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: var(--stamp);
+    transform-origin: left;
+  }
+  .scenes main {
+    position: relative;
+    overflow: clip;
+  }
+  .scenes .sheet {
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    display: grid;
+    align-items: center;
+    isolation: isolate;
+  }
+  .scenes .sheet::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: url(/grain.svg);
+    opacity: 0.085;
+  }
+  .scenes .pair:not(:first-child)::before,
+  .scenes .sheet:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    inset: -5px 0 auto;
+    height: 4px;
+    border-block: 1px solid var(--rule);
+    background: var(--well);
+  }
+  .scenes .sheet:first-child {
+    align-items: start;
+  }
+  .scenes .part,
+  .scenes .flow,
+  .scenes .coda {
+    padding-block: 0;
+    border: 0;
+  }
+  .scenes .invitation {
+    padding-bottom: 0;
+  }
+  .scenes #compare {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    padding-top: clamp(32px, 6vh, 85px);
+  }
+  .scenes #compare .heading {
+    margin-bottom: 5vh;
+  }
+  .scenes .cases {
+    position: relative;
+    overflow: clip;
+    border-top: 1px solid var(--rule);
+  }
+  .scenes .pair {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    min-height: 0;
+    background: var(--paper);
+    grid-template-columns: 17% 29% 5% 40%;
+    border: none;
+  }
+  .scenes .folio span {
+    display: inline;
+    font-size: 0.72em;
+    color: var(--muted);
+  }
+  .scenes .said blockquote {
+    color: var(--ink);
+    font-size: clamp(22px, 1.88vw, 27px);
+    line-height: 1.36;
+  }
+  .scenes .sourced blockquote:lang(en) {
+    font-size: clamp(21px, 1.65vw, 24px);
+  }
+  .scenes .flow {
+    height: 100%;
+    display: grid;
+    align-items: center;
+  }
+  .scenes .journey {
+    margin-top: 3.2vh;
+  }
+  .scenes .thread {
+    height: 5vh;
+    margin-block: 1.4vh;
+  }
+  .scenes .leaf {
+    padding-block: 2.6vh;
+  }
+  .scenes .journey .cite {
+    margin-top: 2.4vh;
+  }
+  .scenes .coda {
+    padding-bottom: 9vh;
+  }
+  .scenes .foot {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding-block: 1.6vh;
+    gap: 4px 28px;
+  }
+  .scenes .coda .kicker {
+    margin-bottom: 3vh;
+  }
+  .scenes .reliances .columns {
+    font-size: min(3.12vh, 32px);
+  }
+  .scenes .reliances .cite,
+  .scenes .rendering {
+    margin-top: 3vh;
+  }
+}

@@ -15,7 +15,10 @@ const { q, check } = Astro.props;
 ---
 
 <footer class="cite">
-  <span class="cite-ref">{q.ref} · {q.translator} · {q.licence}</span>
-  <a class="check" href={q.href} aria-label={`${check}: ${q.archive}, ${q.ref}`}>{q.archive}<span aria-hidden="true">&nbsp;↗</span></a>
+  <div class="locator">
+    <span class="cite-ref">{q.ref}</span>
+    <a class="check" href={q.href} aria-label={`${check}: ${q.archive}, ${q.ref}`}>{q.archive}<span aria-hidden="true">&nbsp;↗</span></a>
+  </div>
+  <div class="credit"><span lang={q.lang}>{q.translator}</span><span>{q.licence}</span></div>
   <code class="cite-id">{q.id}</code>
 </footer>

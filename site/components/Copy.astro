@@ -1,0 +1,17 @@
+---
+import type { Messages } from "../i18n/en.ts";
+
+interface Props {
+  target: string;
+  t: Messages;
+}
+
+const { target, t } = Astro.props;
+---
+<button type="button" class="copy" data-copy={target} data-done={t.copy.done} data-failed={t.copy.failed}>
+  <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4">
+    <rect x="7" y="6" width="10" height="12" rx="1.5"/>
+    <path d="M4.5 14H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 2h7A1.5 1.5 0 0 1 12.5 3.5V4"/>
+  </svg>
+  <span aria-live="polite">{target.startsWith("prompt") ? t.ai.button : t.copy.label}</span>
+</button>

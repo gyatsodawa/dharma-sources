@@ -1,0 +1,13 @@
+---
+import type { Messages } from "../i18n/en.ts";
+
+interface Props {
+  id: string;
+  t: Messages;
+}
+
+const { id, t } = Astro.props;
+const [before = "", after = ""] = t.ai.prompt.split("{url}");
+const guide = new URL("/llms.txt", Astro.site);
+---
+<p id={id}>{before}<code>{guide.protocol}//<wbr /><span>{guide.host}{guide.pathname}</span></code>{after}</p>

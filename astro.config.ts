@@ -12,12 +12,12 @@ const file = (subset: string, style: string) =>
 
 /**
  * The landing page at https://dharma-sources.gyatsodawa.com, one static page
- * per language. The build copies public/ (the Hairline figure, and the 84000
+ * per language. The build copies public/ (landing artwork and the 84000
  * data when it has been built) into dist-site/, which wrangler serves as the
  * Worker's static assets.
  */
 // spelled out so the declaration build can name it
-const config: AstroUserConfig<never, never, [ReturnType<typeof fontProviders.local>]> =
+const config: AstroUserConfig<never, never, ReturnType<typeof fontProviders.local>[]> =
   defineConfig({
     site: "https://dharma-sources.gyatsodawa.com",
     srcDir: "./site",
@@ -56,6 +56,26 @@ const config: AstroUserConfig<never, never, [ReturnType<typeof fontProviders.loc
               unicodeRange: [LATIN_EXT],
             },
           ]) as never,
+        },
+      },
+      {
+        // Google Fonts CSS2 text subset of the displayed zh-Hant passages
+        // and translator credits. Licence in public/noto-serif-tc-OFL.txt.
+        provider: fontProviders.local(),
+        name: "Noto Serif TC Quotes",
+        cssVariable: "--font-quotes",
+        fallbacks: [
+          "Songti TC",
+          "Noto Serif TC",
+          "Source Han Serif TC",
+          "PMingLiU",
+          "Songti SC",
+          "serif",
+        ],
+        options: {
+          variants: [
+            { src: ["./site/fonts/noto-serif-tc-quotes.woff2"], weight: 400, style: "normal" },
+          ],
         },
       },
     ],

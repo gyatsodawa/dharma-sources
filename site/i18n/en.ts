@@ -22,6 +22,7 @@ const en = {
   description:
     "A read-only MCP server. It finds a passage in an authoritative Buddhist archive and returns it word for word, with the reference, translator, licence and link.",
   header: {
+    open: "Open Source",
     home: "Dharma Sources, home",
     sections: "Sections",
     use: "Use",
@@ -31,7 +32,7 @@ const en = {
   },
   hero: {
     kicker: "The Buddha, to Ānanda, at the end",
-    /** The quotation the page opens with, and its parallel in the margin. */
+    /** The quotation the page opens with, and its parallel beside it. */
     epigraph: dn16 as Quote,
     parallel: da2 as Quote,
     parallelLabel: "The same words in the Chinese canon",
@@ -46,7 +47,7 @@ const en = {
   compare: {
     title: "Why it matters",
     intro:
-      "When an AI doesn’t know the exact words, it often makes up something that sounds right, and says it just as confidently. This is called hallucination. The Dharma asks for the opposite: every teaching traced to its source, word for word, because one changed word can change the meaning. Dharma Sources has the AI look the text up first, quote it as it stands and say where it comes from. Three common cases: on the left, an answer from memory; on the right, the source.",
+      "When an AI doesn’t know the exact words, it often makes up something that sounds right. One changed word can change the meaning. Dharma Sources has the AI look the text up first, quote it as it stands and say where it comes from.",
     memory: "From memory",
     source: "With Dharma Sources",
     cases: [
@@ -98,13 +99,9 @@ const en = {
   sources: {
     badge: "Actively updated",
     title: "Sources",
-    intro:
-      "Five archives, each quoted only as far as its licence allows. Point at a bundle, or at a name.",
+    intro: "Five archives, each quoted only as far as its licence allows.",
     more: "More archives are on the way. To add one, {link}.",
     moreLink: "open a pull request on GitHub",
-    rest: "Five archives",
-    means:
-      "Five text bundles stacked on a table, each labelled with its source: the one at the pointer's height slides out.",
     passages: "Passages",
     records: "Records and links",
     what: {
@@ -134,6 +131,7 @@ const en = {
     renderingNote: "Rendered for this page; only the Chinese comes from the archive.",
   },
   foot: {
+    art: "Mi Youren, Cloudy Mountains (detail), 1130 · Cleveland Museum of Art",
     source: "Source on GitHub",
     issues: "Report a problem",
     licence: "Code under Apache-2.0",

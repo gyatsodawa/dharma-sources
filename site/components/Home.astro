@@ -1,6 +1,7 @@
 ---
 import { Font } from "astro:assets";
 import "../styles/site.css";
+import "../styles/scenes.css";
 import { type Locale, locales, pathFor } from "../i18n/index.ts";
 import { fourReliances } from "../i18n/quotes.ts";
 import Binding from "./Binding.astro";
@@ -163,6 +164,7 @@ const sources = [
 )}
 </head>
 <body>
+<div class="stage">
 
 <header class="bar">
   <div class="brand">
@@ -192,9 +194,11 @@ const sources = [
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="half" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg>
     </button>
   </div>
+  <div class="progress" aria-hidden="true"></div>
 </header>
 
 <main>
+<div class="sheet">
 <section class="hero" aria-labelledby="title">
   <div class:list={["readings", "wrap", { "chinese-first": epigraph.lang === "zh-Hant" }]}>
     {readings.map(({ passage, label }) => (
@@ -230,24 +234,29 @@ const sources = [
     </div>
   </div>
 </section>
+</div>
 
+<div class="sheet">
 <section id="compare" class="wrap part" aria-labelledby="compare-h">
   <header class="heading">
     <h2 id="compare-h">{t.compare.title}</h2>
     <p>{t.compare.intro}</p>
   </header>
+  <div class="cases">
   {t.compare.cases.map((c, i) => (
     <article class="pair">
       <div class="case-title">
         <Plate index={i} />
-        <h3><span class="folio">{String(i + 1).padStart(2, "0")}</span>{c.label}</h3>
+        <h3><span class="folio">{String(i + 1).padStart(2, "0")}<span aria-hidden="true"> / {String(t.compare.cases.length).padStart(2, "0")}</span></span>{c.label}</h3>
       </div>
       <div class="said">
-        <h4>{t.compare.memory}</h4>
-        <blockquote>
-          <p>{c.said}</p>
-          <footer>— {c.by}</footer>
-        </blockquote>
+        <div class="memory">
+          <h4>{t.compare.memory}</h4>
+          <blockquote>
+            <p>{c.said}</p>
+            <footer>— {c.by}</footer>
+          </blockquote>
+        </div>
         <p class="note">{c.note}</p>
       </div>
       <div class="transfer" aria-hidden="true"><i></i><b></b></div>
@@ -255,7 +264,7 @@ const sources = [
         <h4>{t.compare.source}</h4>
         {c.quote ? (
           <blockquote lang={c.quote.lang} cite={c.quote.href}>
-            <p>{c.quote.text}</p>
+            <p>{c.quote.text.split(/(?<=[,，。！、？])/u).map(part => <span>{part}</span>)}</p>
             <Cite q={c.quote} check={t.check} />
           </blockquote>
         ) : c.searched && (
@@ -268,8 +277,11 @@ const sources = [
       </div>
     </article>
   ))}
+  </div>
 </section>
+</div>
 
+<div class="sheet">
 <section class="flow" aria-labelledby="flow-h">
   <div class="horizon" aria-hidden="true"><div class="landscape"></div></div>
   <div class="wrap">
@@ -296,8 +308,10 @@ const sources = [
     </ol>
   </div>
 </section>
+</div>
 
-<section id="use" class="wrap part" aria-labelledby="use-h">
+<div class="sheet">
+<section tabindex="-1" id="use" class="wrap part" aria-labelledby="use-h">
   <header class="heading">
     <h2 id="use-h">{t.use.title}</h2>
     <p>{t.use.intro}</p>
@@ -333,8 +347,10 @@ const sources = [
     <div><dt><code>list_sources</code></dt><dd>{t.use.tools.list}</dd></div>
   </dl>
 </section>
+</div>
 
-<section id="sources" class="wrap part" aria-labelledby="sources-h">
+<div class="sheet">
+<section tabindex="-1" id="sources" class="wrap part" aria-labelledby="sources-h">
   <header class="heading">
     <h2 id="sources-h">{t.sources.title}<span class="badge">{t.sources.badge}</span></h2>
     <p>{t.sources.intro}</p>
@@ -354,18 +370,22 @@ const sources = [
   </ul>
   <p class="more">{moreBefore}<a href={`${repo}#sources`}>{t.sources.moreLink}</a>{moreAfter}</p>
 </section>
+</div>
 
+<div class="sheet">
 <section id="notes" class="wrap part" aria-labelledby="notes-h">
   <h2 id="notes-h">{t.notes.title}</h2>
   <ol class="notes">
     {t.notes.items.map((item) => <li>{item}</li>)}
   </ol>
 </section>
+</div>
 
+<div class="sheet">
 <section class="coda wrap" aria-labelledby="coda-h">
   <h2 id="coda-h" class="kicker">{t.coda.label}</h2>
   <blockquote class="reliances" lang={fourReliances.lang} cite={fourReliances.href}>
-    <p class="columns">{columns(fourReliances.text).map((line) => <span>{line}</span>)}</p>
+    <p class="columns">{columns(fourReliances.text).map((line) => <span>{Array.from(line, char => <span>{char}</span>)}</span>)}</p>
     <Cite q={fourReliances} check={t.check} />
   </blockquote>
   {t.coda.rendering && (
@@ -375,6 +395,7 @@ const sources = [
     </div>
   )}
 </section>
+</div>
 
 </main>
 
@@ -385,6 +406,7 @@ const sources = [
   <span>{t.foot.licence}</span>
   <a class="art" href="https://www.clevelandart.org/art/1933.220">{t.foot.art}</a>
 </footer>
+</div>
 
 <script>
   import "../scripts/page.ts";

@@ -987,8 +987,8 @@ h1 {
     flex-basis: 38%;
   }
 }
-/* Keep the invitation in the opening spread on short desktop screens. */
-@media (min-width: 901px) and (max-height: 1020px) {
+/* Keep the invitation in the opening spread, even on wide screens. */
+@media (min-width: 901px) {
   .bar {
     padding-block: 16px;
   }

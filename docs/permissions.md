@@ -9,7 +9,7 @@ Requests are sent from hi@gyatsodawa.com on behalf of the project.
 | Source         | Sent       | To                    | Answer  |
 | -------------- | ---------- | --------------------- | ------- |
 | BDRC           | 2026-12-02 | inquiry@tbrc.org      | waiting |
-| Lotsawa House  | 2026-12-02 | info@lotsawahouse.org | waiting |
+| Lotsawa House  | 2026-12-11 | their mailbox directly (info@lotsawahouse.org bounced on 2026-12-02 and 2026-12-11) | waiting |
 | CBETA (notice) | 2026-12-02 | winxd@dila.edu.tw     | waiting |
 
 ## Lotsawa House (`lh`)

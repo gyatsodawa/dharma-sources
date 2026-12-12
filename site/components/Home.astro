@@ -6,6 +6,7 @@ import { fourReliances } from "../i18n/quotes.ts";
 import Binding from "./Binding.astro";
 import Cite from "./Cite.astro";
 import Copy from "./Copy.astro";
+import Plate from "./Plate.astro";
 import Prompt from "./Prompt.astro";
 
 interface Props {
@@ -217,7 +218,7 @@ const sources = [
     ))}
   </div>
   <!-- Mi Youren, Cloudy Mountains. Open Access detail, Cleveland Museum of Art 1933.220. -->
-  <div class="landscape" aria-hidden="true"></div>
+  <div class="vista" aria-hidden="true"><div class="landscape"></div></div>
   <div class="invitation wrap">
     <div>
       <h1 id="title">{t.hero.title}</h1>
@@ -237,7 +238,10 @@ const sources = [
   </header>
   {t.compare.cases.map((c, i) => (
     <article class="pair">
-      <h3><span class="folio">{String(i + 1).padStart(2, "0")}</span>{c.label}</h3>
+      <div class="case-title">
+        <Plate index={i} />
+        <h3><span class="folio">{String(i + 1).padStart(2, "0")}</span>{c.label}</h3>
+      </div>
       <div class="said">
         <h4>{t.compare.memory}</h4>
         <blockquote>
@@ -246,6 +250,7 @@ const sources = [
         </blockquote>
         <p class="note">{c.note}</p>
       </div>
+      <div class="transfer" aria-hidden="true"><i></i><b></b></div>
       <div class="sourced">
         <h4>{t.compare.source}</h4>
         {c.quote ? (
@@ -266,6 +271,7 @@ const sources = [
 </section>
 
 <section class="flow" aria-labelledby="flow-h">
+  <div class="horizon" aria-hidden="true"><div class="landscape"></div></div>
   <div class="wrap">
     <h2 id="flow-h">{t.flow.title}</h2>
     <ol class="journey">
@@ -274,14 +280,16 @@ const sources = [
         <p class="ask">{t.flow.question}</p>
       </li>
       <li>
+        <span aria-hidden="true" class="thread"><i></i></span>
         <h3>{t.flow.fetch}</h3>
         <code>fetch {t.flow.example.id}</code>
         <p class="unchanged">{t.flow.unchanged}</p>
       </li>
       <li>
+        <span aria-hidden="true" class="thread"><i></i></span>
         <h3>{t.flow.cite}</h3>
         <blockquote lang={t.flow.example.lang} cite={t.flow.example.href}>
-          <p>{verse.map(line => <span>{line}</span>)}</p>
+          <p class="leaf">{verse.map(line => <span>{line}</span>)}</p>
           <Cite q={t.flow.example} check={t.check} />
         </blockquote>
       </li>

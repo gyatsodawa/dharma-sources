@@ -11,12 +11,15 @@ for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")
     clearTimeout(reset);
     try {
       await navigator.clipboard.writeText(target.textContent);
+      button.classList.add("copied");
       status.textContent = button.dataset.done ?? label;
     } catch {
+      button.classList.remove("copied");
       window.getSelection()?.selectAllChildren(target);
       status.textContent = button.dataset.failed ?? label;
     }
     reset = window.setTimeout(() => {
+      button.classList.remove("copied");
       status.textContent = label;
     }, 2400);
   });
@@ -57,3 +60,14 @@ toggle?.addEventListener("click", () => {
 });
 system.addEventListener("change", show);
 show();
+
+// Keep the opening independent of the scroll bundle and network timing.
+const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+function loadStory() {
+  if (!motion.matches) return;
+  motion.removeEventListener("change", loadStory);
+  void import("./story.ts");
+}
+motion.addEventListener("change", loadStory);
+if (document.readyState === "complete") loadStory();
+else window.addEventListener("load", loadStory, { once: true });

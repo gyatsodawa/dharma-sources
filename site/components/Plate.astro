@@ -1,0 +1,55 @@
+---
+/** Three printer's ornaments: a loose leaf, a lamp and the goldsmith's scales. */
+interface Props {
+  index: number;
+}
+const { index } = Astro.props;
+---
+<svg class="plate" viewBox="0 0 180 128" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {index === 0 && (
+    <g transform="rotate(31 90 64)">
+      <path d="M92 28C71 6 43 24 49 53C55 83 84 78 89 106L90 122C94 90 101 89 119 76C153 50 128 0 92 28Z" fill="var(--well)"/>
+      <path d="M90 118Q90 66 92 28Q94 9 103 4M94 25Q96 11 104 5"/>
+      <g stroke-width=".75">
+        <path d="M92 30Q62 25 54 37M92 34Q77 43 54 48M91 44Q70 57 58 63M91 54Q76 68 72 76M91 66Q81 79 82 87M91 78L87 94M93 30Q111 26 128 36M92 34Q115 47 131 47M92 44Q108 55 127 62M91 54Q105 67 112 78M91 66Q99 73 103 85M91 78Q96 84 96 92"/>
+        {Array.from({length:7},(_,i) => (
+          <path d={`M${60+i*4} ${46-i*1.6}l-5 -${5+i*.7}m${5+60-i*8} ${6+i*.65}l4 -${5+i*.7}M${60+i*4} ${62-i*2.1}l-3 -9m${65-i*8} 8l2 -8`} opacity=".55"/>
+        ))}
+      </g>
+      <path d="M92 31q-2 35-2 83" stroke="var(--stamp)"/>
+    </g>
+  )}
+  {index === 1 && (
+    <g>
+      <g class="ember" stroke="var(--stamp)">
+        <path d="M90 58C69 47 91 34 93 14C96 31 111 48 90 58Z" fill="var(--stamp)" stroke="none"/>
+        <path d="M90 58Q82 52 93 37Q98 49 90 58" fill="var(--paper)" stroke="none"/>
+        {Array.from({length:13},(_,i)=><path d={`M90 6v${i%2?4:8}`} stroke-width=".8" transform={`rotate(${(i-6)*16} 90 41)`}/>)}
+      </g>
+      <path d="M90 56l1 7M46 62Q90 55 134 62Q90 72 46 62Z" fill="var(--paper)"/>
+      <path d="M46 62Q54 80 84 84L84 88H96V84Q125 81 134 62Q90 72 46 62Z" fill="var(--well)"/>
+      <path d="M48 66Q90 76 132 66M52 71Q90 80 128 71M54 73Q90 83 126 73M82 85Q90 87 98 85M84 88Q90 92 81 94Q76 96 85 98Q88 103 66 107Q56 111 61 114Q90 119 119 114Q124 111 114 107Q92 103 95 98Q104 96 99 94Q90 92 96 88"/>
+      <path d="M60 111Q90 115 120 111M65 108Q90 112 115 108M73 106Q90 109 107 106M81 94Q90 96 99 94M85 98Q90 99 95 98"/>
+      {Array.from({length:13},(_,i)=><path d={`M${66+i*4} ${77-Math.abs(i-6)*.52}l3 4`} stroke-width=".65"/>)}
+    </g>
+  )}
+  {index === 2 && (
+    <g>
+      <path d="M88 34L86 95L74 102H106L94 95L92 34M89 44L89 95M92 95H86M74 102L65 106V110H115V106L106 102M65 106H115"/>
+      <path d="M90 20V10M87 17L90 11L93 17L90 24Z" fill="var(--stamp)" stroke="var(--stamp)"/>
+      <g class="beam">
+        <path d="M35 29L89 23L145 29V32L90 30L35 32Z" fill="var(--well)"/>
+        <circle cx="90" cy="27" r="4" fill="var(--paper)"/><circle cx="90" cy="27" r="1"/>
+        {[35,145].map(x=>(
+          <g transform={`translate(${x} 33)`}>
+            <path d="M0 0L-24 53H24ZM0 0V53M-24 53Q0 76 24 53ZM-20 56H20M-15 59H15" stroke-width="1"/>
+            <circle r="2" fill="currentColor"/>
+          </g>
+        ))}
+        <path d="M130 85l4-8 9 2 6-9 7 5 5 10Z" stroke="var(--stamp)" fill="var(--well)"/>
+        <path d="M132 84l11-5 6 6 7-10m-13 4 13-4" stroke="var(--stamp)" stroke-width=".9"/>
+      </g>
+    </g>
+  )}
+  <path d="M49 116H131M65 120H109M122 120H127" stroke-width=".7" opacity=".44"/>
+</svg>

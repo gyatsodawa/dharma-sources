@@ -43,6 +43,7 @@ const config: AstroUserConfig<never, never, ReturnType<typeof fontProviders.loca
     fonts: [
       {
         provider: fontProviders.local(),
+        display: "optional",
         name: "Newsreader",
         cssVariable: "--font-newsreader",
         fallbacks: ["Georgia", "serif"],
@@ -62,6 +63,7 @@ const config: AstroUserConfig<never, never, ReturnType<typeof fontProviders.loca
         // Google Fonts CSS2 text subset of the displayed zh-Hant passages
         // and translator credits. Licence in public/noto-serif-tc-OFL.txt.
         provider: fontProviders.local(),
+        display: "optional",
         name: "Noto Serif TC Quotes",
         cssVariable: "--font-quotes",
         fallbacks: [

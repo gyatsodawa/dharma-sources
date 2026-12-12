@@ -99,7 +99,7 @@ const sources = [
 <title>{t.title}</title>
 <meta name="description" content={t.description}>
 <meta name="color-scheme" content="light dark">
-<Font cssVariable="--font-newsreader" preload={[{ style: "normal" }]} />
+<Font cssVariable="--font-newsreader" preload />
 <Font cssVariable="--font-quotes" preload />
 <link rel="canonical" href={new URL(pathFor(locale), site).href}>
 {Object.entries(locales).map(([key, m]) => (
@@ -127,6 +127,11 @@ const sources = [
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" set:html={jsonLd} />
 <script is:inline>
+  // Only play the opening on a new visit at the top. No client-side re-splitting.
+  if (!location.hash && performance.getEntriesByType("navigation")[0]?.type === "navigate"
+    && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    document.documentElement.classList.add("opening");
+  }
   // Apply the reader's choice before first paint.
   try {
     const theme = localStorage.getItem("theme");
@@ -195,9 +200,17 @@ const sources = [
       <figure class:list={["reading", { vertical: passage.lang === "zh-Hant" }]}>
         <figcaption class="kicker">{label}</figcaption>
         <blockquote lang={passage.lang} cite={passage.href}>
-          {passage.lang === "zh-Hant" ?
-            <p class="columns">{columns(passage.text).map(line => <span>{line}</span>)}</p> :
-            <p>{passage.text}</p>}
+          {passage.lang === "zh-Hant" ? (
+            <p class="columns">{columns(passage.text).map(line => (
+              <span>{Array.from(line, (char, i) => (
+                <span class="ink" style={`--beat:${passage.text.indexOf(line) + i}`}>{char}</span>
+              ))}</span>
+            ))}</p>
+          ) : (
+            <p>{passage.text.split(" ").map((word, i) => (
+              <>{i > 0 && " "}<span class="ink" data-word={word} style={`--beat:${i}`}>{word}</span></>
+            ))}</p>
+          )}
         </blockquote>
         <Cite q={passage} check={t.check} />
       </figure>

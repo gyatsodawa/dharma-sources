@@ -337,7 +337,7 @@ h1:lang(en),
   transform: translateX(-100%);
   color: var(--stamp);
 }
-.reading blockquote[lang="en"] p::after {
+.reading blockquote[lang="en"] .ink:last-child::after {
   content: "”";
   color: var(--stamp);
 }
@@ -359,7 +359,7 @@ h1:lang(en),
   align-items: flex-start;
   gap: clamp(22px, 3vw, 44px);
 }
-.columns span {
+.columns > span {
   writing-mode: vertical-rl;
   line-height: 1;
   white-space: nowrap;
@@ -369,7 +369,7 @@ h1:lang(en),
   letter-spacing: 0.13em;
   gap: 1.15em;
 }
-.vertical .columns span:last-child::after {
+.vertical .columns > span:last-child::after {
   display: inline-block;
   content: "";
   width: 1.07em;
@@ -476,14 +476,16 @@ h1:lang(en),
     opacity: 0.6;
   }
 }
+/* Centre the entire adjacent blocks, even when either wraps in translation. */
 .invitation,
-.heading {
+.heading,
+#notes {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 6%;
 }
 .invitation {
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
   padding-block: 26px var(--space);
 }
 h1 {
@@ -533,8 +535,12 @@ h1 {
 }
 .heading {
   margin-bottom: 52px;
-  align-items: baseline;
+  gap: 6%;
   grid-template-columns: 2fr 3fr;
+}
+.heading h2:lang(en),
+#notes h2:lang(en) {
+  padding-top: 0.14em;
 }
 .heading p {
   max-width: 66ch;
@@ -837,7 +843,6 @@ h1 {
   color: var(--ink);
 }
 #notes {
-  display: grid;
   grid-template-columns: 1fr 3fr;
   gap: 5%;
 }
@@ -900,6 +905,44 @@ h1 {
 @media (min-width: 901px) {
   .foot span {
     flex-basis: 38%;
+  }
+}
+/* Keep the invitation in the opening spread on short desktop screens. */
+@media (min-width: 901px) and (max-height: 1020px) {
+  .bar {
+    padding-block: 16px;
+  }
+  .readings {
+    padding-top: clamp(28px, 4vh, 42px);
+  }
+  .reading .kicker {
+    margin-bottom: 18px;
+  }
+  .reading .cite {
+    margin-top: 16px;
+  }
+  .vertical .columns {
+    font-size: clamp(22px, 2.75vh, 27px);
+  }
+  .chinese-first .columns {
+    font-size: clamp(24px, 3.05vh, 31px);
+  }
+  .reading blockquote[lang="en"] {
+    font-size: clamp(36px, min(4.08vw, 6.2vh), 57px);
+  }
+  .chinese-first blockquote[lang="en"] {
+    font-size: clamp(32px, min(3.3vw, 5vh), 48px);
+  }
+  .landscape {
+    height: clamp(134px, calc(44vh - 205px), 246px);
+    margin-top: 12px;
+    background-position: center 37%;
+  }
+  .invitation {
+    padding-top: 18px;
+  }
+  .lede {
+    margin-top: 8px;
   }
 }
 @media (max-width: 1100px) {
@@ -1244,5 +1287,71 @@ h1 {
   blockquote,
   .instructions {
     break-inside: avoid;
+  }
+}
+
+/* Identical line boxes in every state, including without scripts. */
+.ink {
+  display: inline-block;
+  position: relative;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening .reading {
+    --start: 60ms;
+  }
+  .opening .reading + .reading {
+    --start: 310ms;
+  }
+  .opening .ink {
+    --delay: calc(var(--start) + var(--beat) * 47ms);
+    animation: settle 680ms cubic-bezier(0.23, 1, 0.32, 1) var(--delay) backwards;
+  }
+  /* A fixed soft impression fades out. The glyph itself is never filtered. */
+  .opening [data-word]::before {
+    content: attr(data-word) / "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    text-shadow: 0 0 0.065em var(--ink);
+    color: transparent;
+    opacity: 0;
+    animation: dry 490ms ease-out var(--delay) backwards;
+  }
+  .opening .reading .cite:not(:focus-within) {
+    animation: settle 660ms ease-out calc(var(--start) + 830ms) backwards;
+  }
+  .opening .reading .check::before {
+    transform-origin: left;
+    animation: rule-in 620ms cubic-bezier(0.77, 0, 0.175, 1) calc(var(--start) + 800ms) backwards;
+  }
+  .opening .vertical .columns > span:last-child::after {
+    animation: impress 400ms ease-out calc(var(--start) + 1070ms) backwards;
+  }
+  @keyframes settle {
+    from {
+      opacity: 0.18;
+      transform: translateY(0.105em);
+    }
+  }
+  @keyframes dry {
+    from {
+      opacity: 1;
+    }
+  }
+  @keyframes rule-in {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes impress {
+    from {
+      opacity: 0;
+      transform: scale(1.12);
+    }
+  }
+}
+@media (max-width: 720px), (pointer: coarse) {
+  .opening [data-word]::before {
+    content: none;
   }
 }

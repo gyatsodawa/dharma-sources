@@ -8,7 +8,7 @@ export interface LanguageVersion {
   path: string;
 }
 
-/** What one text page says, before any licence decision. */
+/** What one text page says. */
 export interface ParsedText {
   title: string;
   author: string | undefined;
@@ -18,8 +18,6 @@ export interface ParsedText {
   credit: string | undefined;
   translator: string | undefined;
   version: string | undefined;
-  /** The credit line names a copyright holder or says the text is reproduced with permission. */
-  thirdPartyCopyright: boolean;
   versions: LanguageVersion[];
   /** BDRC ids the page cites (author profile, Tibetan edition). */
   bdrcIds: string[];
@@ -104,9 +102,6 @@ export function parseTextPage(html: string, path: string): ParsedText | undefine
     credit,
     translator: credit ? translatorOf(credit) : undefined,
     version,
-    thirdPartyCopyright: credit
-      ? /©|reproduced with permission|all rights reserved/i.test(credit)
-      : false,
     versions: versionsOf(html),
     bdrcIds: bdrcIdsOf(html),
   };

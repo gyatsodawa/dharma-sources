@@ -104,7 +104,7 @@ licence: CC-BY-NC-SA-4.0
 | [SuttaCentral](https://suttacentral.net)      | 巴利三藏及其平行本；分段译本提供原文，较早的译本提供链接    | 分段译本为 CC0，原典标为公有领域；其他译本保留各自的许可         |
 | [CBETA](https://www.cbeta.org)                | 汉文大藏经（大正藏等），可按卷或按行引用，附 CBETA 引用格式 | CC BY-NC-SA 4.0；四部现代全集仍有版权，只提供链接                |
 | [84000](https://84000.co)                     | 甘珠尔与丹珠尔的英译，按 84000 的编号逐段提供               | CC BY-NC-ND 3.0，因此逐字引用并完整署名；不收录 84000 的注释     |
-| [Lotsawa House](https://www.lotsawahouse.org) | 藏传佛教文献的译文，逐段附藏文原文                          | CC BY-NC 4.0；注明“经授权转载”的文本只提供链接，不转载           |
+| [Lotsawa House](https://www.lotsawahouse.org) | 藏传佛教文献的译文，逐段附藏文原文                          | CC BY-NC 4.0 覆盖全部文本，含“经授权转载”的；署名行原样保留      |
 | [BDRC](https://www.bdrc.io)                   | 藏文典籍、版本与作者的目录                                  | 目录为 CC0；扫描件和电子文本未声明可再利用的许可，因此只提供链接 |
 
 大多数文本只允许非商业使用，每段引文都附有许可。

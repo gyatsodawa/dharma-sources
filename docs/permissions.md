@@ -6,34 +6,36 @@ why, and what to ask the source for. Update it when an answer comes back.
 
 Requests are sent from hi@gyatsodawa.com on behalf of the project.
 
-| Source         | Sent       | To                     | Answer  |
-| -------------- | ---------- | ---------------------- | ------- |
-| BDRC           | 2026-12-02 | inquiry@tbrc.org       | waiting |
-| Lotsawa House  | 2026-12-11 | direct (info@ bounced) | waiting |
-| CBETA (notice) | 2026-12-02 | winxd@dila.edu.tw      | waiting |
+| Source         | Sent       | To                     | Answer          |
+| -------------- | ---------- | ---------------------- | --------------- |
+| BDRC           | 2026-12-02 | inquiry@tbrc.org       | waiting         |
+| Lotsawa House  | 2026-12-11 | direct (info@ bounced) | yes, 2026-12-18 |
+| CBETA (notice) | 2026-12-02 | winxd@dila.edu.tw      | waiting         |
 
 ## Lotsawa House (`lh`)
 
-**Served now.** Translations credited "Translated by …", under the site's
+**Served now.** Every text on the site, under its
 [CC BY-NC 4.0](https://www.lotsawahouse.org/about/terms) licence. Every passage
-carries translator, version and URL. Catalogue metadata (CC0) for search.
+carries translator, version and URL. Where a text's credit line names another
+holder (for example "© Rigpa Translations, 2009. Reproduced with permission."),
+that line is returned with the passage, unchanged. Catalogue metadata (CC0) for
+search.
 
-**Held back.** Texts whose credit line names another copyright holder or says
-"Reproduced with permission" (for example "© Rigpa Translations, 2009.
-Reproduced with permission."). The site-wide licence may not extend to these.
+**Held back.** Nothing.
 
-**Ask.** Lotsawa House, info@lotsawahouse.org (director: Adam Pearcey). Sent 2026-12-02.
+**Answer.** Adam Pearcey, director of Lotsawa House, replied by email on
+2026-12-18 to the request sent on 2026-12-11:
 
-1. Does CC BY-NC cover the "reproduced with permission" texts too, or should we
-   ask each holder (Rigpa Translations and others) directly?
-2. Confirm that a free, open-source MCP server that quotes passages with full
-   attribution to people using AI assistants counts as non-commercial use.
-3. Is there a catalogue feed or sitemap we could use instead of reading the
-   listing pages? (We now read listing pages once, one request every two
-   seconds, and never use /search, as robots.txt asks.)
+1. CC BY-NC extends to the "reproduced with permission" texts. "It covers all
+   texts on the site."
+2. A free, open-source MCP server that quotes passages with full attribution
+   "looks like non-commercial use."
+3. The site has a sitemap, https://www.lotsawahouse.org/sitemap.xml, which the
+   catalogue build may use instead of reading the listing pages. We still space
+   requests two seconds apart and never use /search, as robots.txt asks.
 
-If holders say yes, mark their texts as licensed in
-`src/adapters/lotsawahouse/parse.ts` (`thirdPartyCopyright`).
+This confirms how the texts may be used. It is not an endorsement of the
+project, and should not be described as one.
 
 ## BDRC (`bdrc`)
 

@@ -22,7 +22,7 @@ export const LOTSAWA_HOUSE_MANIFEST: SourceManifest = {
   passageAccess: "full-text",
   textLicenseAllowlist: ["CC-BY-NC-4.0"],
   termsNote:
-    "Lotsawa House publishes its translations under CC BY-NC 4.0: they may be shared for non-commercial purposes with attribution, which this free server keeps with every passage (translator, version and URL). Texts whose credit line names another copyright holder or says they are reproduced with permission are linked, not reproduced. Catalogue metadata is CC0.",
+    "Lotsawa House publishes all its translations under CC BY-NC 4.0, including those whose credit line names another copyright holder or says they are reproduced with permission: they may be shared for non-commercial purposes with attribution, which this free server keeps with every passage (translator, version, the credit line as printed, and URL). Catalogue metadata is CC0.",
 };
 
 const CC_BY_NC: License = {
@@ -162,14 +162,13 @@ export class LotsawaHouseAdapter implements SourceAdapter {
     const range = first === last ? first : `${first}-${last}`;
     const reference = isWhole ? page.title : `${page.title}, ¶${range.replace("-", "–")}`;
 
-    const license = page.thirdPartyCopyright ? undefined : CC_BY_NC;
     const citation: Citation = {
       reference,
       workTitle: page.title,
       language,
       ...(page.translator ? { translator: page.translator } : {}),
       ...(page.version ? { edition: `Lotsawa House version ${page.version}` } : {}),
-      ...(license ? { license } : {}),
+      license: CC_BY_NC,
       url: baseUrl,
       source: this.manifest.name,
     };
@@ -210,15 +209,11 @@ export class LotsawaHouseAdapter implements SourceAdapter {
                 })),
               }
             : {}),
+          // The credit line as printed, so attribution another holder asked for travels with the text.
           ...(page.credit ? { summary: `Credit: ${page.credit}` } : {}),
         },
       },
-      rights: {
-        license,
-        withheldBecause: page.thirdPartyCopyright
-          ? `Lotsawa House's credit for this text reads "${page.credit}", so it is not covered by the site's CC BY-NC licence and is not reproduced here. Read it at the source URL.`
-          : undefined,
-      },
+      rights: { license: CC_BY_NC },
     };
   }
 }

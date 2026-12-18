@@ -1,5 +1,5 @@
 {
-  "built": "2026-12-02",
+  "built": "2026-12-18",
   "license": "CC0",
   "texts": [
     {
@@ -1534,7 +1534,7 @@
     },
     {
       "p": "tibetan-masters/dilgo-khyentse/calling-guru-from-afar-aho-sishi",
-      "t": "Calling the Guru From Afar",
+      "t": "Calling the Guru from Afar",
       "a": "Dilgo Khyentse Rinpoche",
       "l": "en"
     },
@@ -1926,6 +1926,12 @@
       "p": "tibetan-masters/dilgo-khyentse/zhitro-ngensong-jongwa-empowerment-from-garland-extracts",
       "t": "Peaceful and Wrathful Deities Empowerment Extracts from A Feast that Delights the Fortunate Ones and Reveals the Nectar of the Profound and Secret",
       "a": "Dilgo Khyentse Rinpoche",
+      "l": "en"
+    },
+    {
+      "p": "tibetan-masters/do-dasal-wangmo/brief-yeshe-tsogyal-life",
+      "t": "Yeshe Tsogyal’s Liberational Life in Brief",
+      "a": "Do Dasal Wangmo",
       "l": "en"
     },
     {
@@ -3544,7 +3550,7 @@
     },
     {
       "p": "tibetan-masters/jamgon-kongtrul/calling-the-guru-from-afar",
-      "t": "Calling the Guru From Afar: A Prayer to Pierce the Heart with Devotion",
+      "t": "Calling the Guru from Afar: A Prayer to Pierce the Heart with Devotion",
       "a": "Jamgön Kongtrul Lodrö Tayé",
       "l": "en"
     },
@@ -9813,6 +9819,12 @@
       "l": "en"
     },
     {
+      "p": "tibetan-masters/longchen-rabjam/general-principles-unsurpassable-secret-zabmo-yangtik",
+      "t": "General Principles of the Unsurpassable Secret",
+      "a": "Longchen Rabjam",
+      "l": "en"
+    },
+    {
       "p": "tibetan-masters/longchen-rabjam/guru-jober-biography-jewel-rosary",
       "t": "Biography of Guru Jober from The Jewel Rosary History",
       "a": "Longchen Rabjam",
@@ -9881,6 +9893,12 @@
     {
       "p": "tibetan-masters/longchen-rabjam/khampa-poem",
       "t": "Disheartened by Circumstances: An Abecedarian Poem",
+      "a": "Longchen Rabjam",
+      "l": "en"
+    },
+    {
+      "p": "tibetan-masters/longchen-rabjam/khandro-yangtik-inventory-jewel-tree",
+      "t": "The Jewel Tree: An Inventory of the Khandro Yangtik",
       "a": "Longchen Rabjam",
       "l": "en"
     },
@@ -9981,6 +9999,12 @@
       "l": "en"
     },
     {
+      "p": "tibetan-masters/longchen-rabjam/mirror-testament",
+      "t": "The Mirror of Crucial Points: A Testament",
+      "a": "Longchen Rabjam",
+      "l": "en"
+    },
+    {
       "p": "tibetan-masters/longchen-rabjam/nyingtik-lineage-prayer",
       "t": "Prayer to the Lineage of the Great Heart-Essence, the Pith Instruction Section of the Great Perfection",
       "a": "Longchen Rabjam",
@@ -10041,6 +10065,12 @@
       "l": "en"
     },
     {
+      "p": "tibetan-masters/longchen-rabjam/rahula-praise-khandro-yangtik",
+      "t": "Praise of Rāhula, the Great Seer",
+      "a": "Longchen Rabjam",
+      "l": "en"
+    },
+    {
       "p": "tibetan-masters/longchen-rabjam/sampa-nyur-drupma",
       "t": "The Prayer that Swiftly Fulfils All Wishes (Sampa Nyur Drupma)",
       "a": "Longchen Rabjam",
@@ -10066,7 +10096,7 @@
     },
     {
       "p": "tibetan-masters/longchen-rabjam/sun-moon-planets-stars",
-      "t": "The Sun, Moon, Planet and Stars Instruction",
+      "t": "The Sun, Moon, Planets and Stars Instruction",
       "a": "Longchen Rabjam",
       "l": "en"
     },
@@ -10558,7 +10588,7 @@
     },
     {
       "p": "tibetan-masters/mipham/eight-auspicious-explanation",
-      "t": "An Explanation of \"The Eight Auspicious Ones",
+      "t": "An Explanation of \"The Eight Auspicious Ones\"",
       "a": "Mipham Rinpoche",
       "l": "en"
     },
@@ -12195,6 +12225,12 @@
       "l": "en"
     },
     {
+      "p": "tibetan-masters/rigdzin-godem/five-nails",
+      "t": "The Five Nails: The Northern Treasures Preliminaries",
+      "a": "Rigdzin Gödem",
+      "l": "en"
+    },
+    {
       "p": "tibetan-masters/rigdzin-godem/prayer-of-kuntuzangpo",
       "t": "The Powerful Prayer of Aspiration from the Tantra of the Great Perfection that Reveals the All-Penetrating Wisdom Mind of Samantabhadra (Kunzang Mönlam)",
       "a": "Rigdzin Gödem",
@@ -13211,12 +13247,6 @@
     {
       "p": "tibetan-masters/terton-sogyal/prayer-flourishing-teachings",
       "t": "Prayer for the Flourishing of the Teachings",
-      "a": "Tertön Sogyal",
-      "l": "en"
-    },
-    {
-      "p": "tibetan-masters/terton-sogyal/profound-instruction-tendrel-nyesel-background",
-      "t": "The Historical Background from The Profound Instruction of Tendrel Nyesel",
       "a": "Tertön Sogyal",
       "l": "en"
     },

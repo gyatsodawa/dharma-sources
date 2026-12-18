@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseLotsawaId } from "../src/adapters/lotsawahouse/adapter.ts";
 import { InvalidIdError, NotFoundError } from "../src/core/errors.ts";
-import { createRegistry } from "../src/server.ts";
+import { createRegistry, renderRecord } from "../src/server.ts";
 import { fakeFetch } from "./helpers.ts";
 
 const registry = () => createRegistry({ fetch: fakeFetch() });
@@ -87,14 +87,19 @@ describe("Lotsawa House texts", () => {
     expect(record.metadata.citation.reference).toBe("Heart Sūtra, ¶2–3");
   });
 
-  it("withholds a text whose credit names another copyright holder", async () => {
+  it("returns a text reproduced with permission, with its credit line as printed", async () => {
     const record = await registry().fetch("lh:tibetan-masters/mipham/placeholder-prayer");
-    expect(record.text).toBe("");
-    expect(record.metadata.segments).toBeUndefined();
-    expect(record.metadata.textStatus).toBe("withheld");
-    expect(record.metadata.textStatusReason).toContain("Reproduced with permission");
-    expect(record.metadata.citation.license).toBeUndefined();
+    expect(record.metadata.textStatus).toBe("included");
+    expect(record.text).toBe("[1] Placeholder line one,\n[2] Placeholder line two.");
+    expect(record.metadata.segments).toHaveLength(2);
+    expect(record.metadata.citation.license).toMatchObject({ id: "CC-BY-NC-4.0" });
     expect(record.metadata.citation.translator).toBe("Another Publisher");
+    expect(record.metadata.summary).toBe(
+      "Credit: © Another Publisher, 2009. Reproduced with permission.",
+    );
+    expect(renderRecord(record)).toContain(
+      "Credit: © Another Publisher, 2009. Reproduced with permission.",
+    );
   });
 
   it("reports a missing text and a paragraph past the end as not found", async () => {

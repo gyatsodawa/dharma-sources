@@ -122,7 +122,7 @@ unreachable archive as proof that a passage doesn't exist.
 | [SuttaCentral](https://suttacentral.net)      | The Pali canon and its parallels; passage text for segmented translations, links for older ones | Segmented translations are CC0 and root texts carry a Public Domain mark; other translations keep their own licences |
 | [CBETA](https://www.cbeta.org)                | The Chinese canon (Taishō and others), by fascicle or by line, with CBETA citations             | CC BY-NC-SA 4.0; four modern collected works keep their copyright and are linked                                     |
 | [84000](https://84000.co)                     | English translations of the Kangyur and Tengyur, passage by passage as 84000 numbers them       | CC BY-NC-ND 3.0, so passages are quoted word for word with full attribution; 84000's notes are left out              |
-| [Lotsawa House](https://www.lotsawahouse.org) | Translations from Tibetan, paragraph by paragraph with the Tibetan                              | CC BY-NC 4.0; texts "reproduced with permission" from another holder are linked, not reproduced                      |
+| [Lotsawa House](https://www.lotsawahouse.org) | Translations from Tibetan, paragraph by paragraph with the Tibetan                              | CC BY-NC 4.0 for every text, including those "reproduced with permission"; each credit line is kept as printed       |
 | [BDRC](https://www.bdrc.io)                   | Catalogue records of Tibetan works, editions and authors                                        | The catalogue is CC0; scans and e-texts state no reuse licence, so they are linked                                   |
 
 Most texts are licensed for non-commercial use only. The licence comes with every passage.
